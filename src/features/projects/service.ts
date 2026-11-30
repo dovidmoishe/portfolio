@@ -11,7 +11,7 @@ export function createProjectsViewModel(): ProjectsViewModel {
         shortDescription:
           "An AI-powered learning platform for Web3 and real-world skills.",
         fullDescription:
-          "EduLearn helps people learn Web3 and other skills with a personalized AI learning agent. Learners can follow adaptive roadmaps, practice with generated quizzes and flashcards, stay consistent with revision sessions and reminders, and turn completed work into visible proof-of-work.",
+          "EduLearn serves 1,600+ users across web and mobile. It helps people learn Web3 and other skills with a personalized AI learning agent. Learners can follow adaptive roadmaps, practice with generated quizzes and flashcards, stay consistent with revision sessions and reminders, and turn completed work into visible proof-of-work.",
         year: "2025",
         type: "Web3 Education",
         client: "Personal Project",
@@ -21,6 +21,8 @@ export function createProjectsViewModel(): ProjectsViewModel {
           { name: "TailwindCSS", icon: "tailwindcss" },
           { name: "NestJS", icon: "nestjs" },
           { name: "PostgreSQL", icon: "postgresql" },
+          { name: "Expo", icon: "react" },
+          { name: "Drizzle ORM", icon: "postgresql" },
           { name: "Redis", icon: "redis" },
           { name: "Supabase", icon: "supabase" },
         ],
@@ -61,7 +63,7 @@ export function createProjectsViewModel(): ProjectsViewModel {
         shortDescription:
           "A multichain crypto agent built directly into WhatsApp.",
         fullDescription:
-          "Jurix makes interacting with crypto as simple as sending a WhatsApp message. Users can buy, sell, swap, and manage supported assets across multiple chains through conversational flows, with fiat on/off-ramp support for everyday transactions.",
+          "Jurix makes interacting with crypto as simple as sending a WhatsApp message. Users can buy, sell, swap, and manage supported assets across multiple chains through conversational flows, with fiat on/off-ramp support for everyday transactions. I built the NestJS agent workflow, payment webhooks, and PostgreSQL-backed admin tools.",
         year: "2026",
         type: "Multichain Crypto Agent",
         client: "Client Project",
@@ -98,6 +100,28 @@ export function createProjectsViewModel(): ProjectsViewModel {
         previewImage: "/nectarfi.png",
         previewFit: "contain",
         logoSrc: "/nectarfi.png",
+        collection: "selected",
+      },
+      {
+        slug: "oren",
+        name: "Oren",
+        description:
+          "A trading terminal for tokenized stocks on Solana with an AI research assistant.",
+        shortDescription:
+          "Research and trade tokenized stocks with an AI agent on Solana.",
+        fullDescription:
+          "I co-founded Oren, lead engineering as CTO, and help market the product.",
+        year: "2026",
+        type: "Trading Terminal",
+        client: "Product",
+        technologies: [
+          { name: "Solana", icon: "solana" },
+          { name: "Jupiter", icon: "jupiter" },
+          { name: "Anchor", icon: "solana" },
+        ],
+        link: "https://oren.finance",
+        previewImage: "/projects/oren-interface.webp",
+        logoSrc: "/projects/oren-logo.png",
         collection: "selected",
       },
       {

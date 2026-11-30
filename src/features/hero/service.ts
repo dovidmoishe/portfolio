@@ -6,7 +6,7 @@ export function createHeroViewModel(): HeroViewModel {
       name: "Dave",
       title: "Software Engineer",
       tagline:
-        "I design and develop fast, scalable systems that solve real problems and feel great to use.",
+        "I build web and mobile products, from AI tutors to trading tools on Solana.",
       imageSrc: "/hero/IMG000.jpg",
       imageAlt: "David Baiye in front of a mural holding a phone in a workspace.",
     },

@@ -1,5 +1,7 @@
 "use client";
 
+import { sectionEntrance } from "../sectionEntrance";
+
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -52,11 +54,7 @@ const LogoTile = ({ project, large = false }: { project: Project; large?: boolea
 };
 
 const FeaturedProjectCard = ({ project }: { project: Project }) => (
-  <motion.article
-    initial={{ y: 30, opacity: 0 }}
-    whileInView={{ y: 0, opacity: 1 }}
-    viewport={{ once: true, amount: 0.2 }}
-    transition={{ duration: 0.55, ease: "easeOut" }}
+  <article
     className="group flex h-full min-h-0 flex-col justify-between overflow-hidden rounded-[22px] border border-border bg-[#e8d5a4] p-3 text-[#1d1b17] shadow-sm shadow-black/[0.06] sm:p-4"
   >
     <div className="flex items-center justify-between px-1 pb-3 text-[11px] font-medium uppercase tracking-[0.16em] text-[#1d1b17]/60 sm:px-2">
@@ -73,15 +71,11 @@ const FeaturedProjectCard = ({ project }: { project: Project }) => (
       </div>
       <ProjectLink project={project} />
     </div>
-  </motion.article>
+  </article>
 );
 
-const SelectedProjectCard = ({ project, index }: { project: Project; index: number }) => (
-  <motion.article
-    initial={{ y: 30, opacity: 0 }}
-    whileInView={{ y: 0, opacity: 1 }}
-    viewport={{ once: true, amount: 0.2 }}
-    transition={{ duration: 0.5, delay: index * 0.05, ease: "easeOut" }}
+const SelectedProjectCard = ({ project }: { project: Project }) => (
+  <article
     className="group flex h-full min-h-0 flex-col overflow-hidden rounded-[22px] border border-border bg-surface p-3 shadow-sm shadow-black/[0.04] transition-shadow duration-300 hover:shadow-lg hover:shadow-black/[0.06] sm:p-4"
   >
     <div className="flex min-h-0 flex-1 items-start justify-start"><div className="transition-transform duration-700 group-hover:scale-[1.04]"><LogoTile project={project} /></div></div>
@@ -92,15 +86,11 @@ const SelectedProjectCard = ({ project, index }: { project: Project; index: numb
       </div>
       <ProjectLink project={project} />
     </div>
-  </motion.article>
+  </article>
 );
 
-const ExperimentRow = ({ project, index }: { project: Project; index: number }) => (
-  <motion.div
-    initial={{ opacity: 0, x: -12 }}
-    whileInView={{ opacity: 1, x: 0 }}
-    viewport={{ once: true, amount: 0.25 }}
-    transition={{ duration: 0.4, delay: index * 0.06, ease: "easeOut" }}
+const ExperimentRow = ({ project }: { project: Project }) => (
+  <div
     className="group flex items-center gap-4 border-t border-border py-5 first:border-t-0 sm:gap-6 sm:py-6"
   >
     <div className="min-w-0 flex-1">
@@ -110,18 +100,20 @@ const ExperimentRow = ({ project, index }: { project: Project; index: number }) 
     <Link href={project.link} target="_blank" rel="noreferrer" aria-label={`Open ${project.name}`} className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-foreground/55 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
       <HugeiconsIcon icon={ArrowUpRight01Icon} size={18} aria-hidden="true" />
     </Link>
-  </motion.div>
+  </div>
 );
 
 const Projects = () => {
   const { projects } = getProjectsViewModel();
   const projectsBySlug = new Map(projects.map((project) => [project.slug, project]));
+  const oren = projectsBySlug.get("oren");
   const selectedProjects = selectedOrder.map((slug) => projectsBySlug.get(slug)).filter((project): project is Project => Boolean(project));
   const experimentProjects = projects.filter((project) => project.collection === "experiment");
   const [featuredProject, ...supportingProjects] = selectedProjects;
 
   return (
-    <motion.div id="projects" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.55, ease: "easeOut" }} className="mt-[60px] md:mt-[80px] lg:mt-[100px]">
+    <motion.div id="projects" {...sectionEntrance}
+      className="motion-reduce:transform-none! scroll-mt-24 mt-[60px] md:mt-[80px] lg:mt-[100px]">
       <div className="mx-auto w-full max-w-5xl px-6 md:px-10">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-6">
           <div>
@@ -131,19 +123,34 @@ const Projects = () => {
           <p className="max-w-[420px] text-[14px] font-normal leading-[24px] text-foreground opacity-70 md:text-[15px] md:leading-[30px]">A few products and experiences I&apos;ve helped bring to life across fintech, education, and crypto.</p>
         </div>
 
+        {oren && (
+          <article className="mt-8 grid overflow-hidden rounded-[22px] border border-border bg-surface md:grid-cols-[2fr_3fr]">
+            <div className="order-2 flex flex-col items-start justify-center p-6 md:order-1 md:p-9">
+              <h3 className="font-serif text-5xl tracking-tight md:text-6xl">
+                <Link href={`/projects/${oren.slug}`} className="hover:underline">{oren.name}</Link>
+              </h3>
+              <p className="mt-3 max-w-xs text-base leading-6 text-foreground/70">
+                {oren.shortDescription}
+              </p>
+              <Link href={oren.link} target="_blank" rel="noreferrer" className="mt-5 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline underline-offset-4">
+                Visit Oren <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="order-1 flex items-center bg-[#ecebe5] p-3 sm:p-5 md:order-2">
+              <Image src={oren.previewImage} alt="Oren’s redesigned homepage for AI-assisted stock trading on Solana" width={1440} height={850} sizes="(min-width: 768px) 540px, 92vw" className="h-auto w-full rounded-lg shadow-sm" />
+            </div>
+          </article>
+        )}
+
         {featuredProject && (
-          <div className="mt-8 grid grid-cols-1 items-stretch gap-4 md:mt-10 md:gap-5 lg:grid-cols-12 lg:grid-rows-[220px_220px_250px]">
+          <div className="mt-4 grid grid-cols-1 items-stretch gap-4 md:mt-5 md:gap-5 lg:grid-cols-12 lg:grid-rows-[220px_220px_250px]">
             <div className="lg:col-span-6 lg:row-span-2">
               <FeaturedProjectCard project={featuredProject} />
             </div>
-            {supportingProjects.slice(0, 2).map((project, index) => (
+
+            {supportingProjects.map((project) => (
               <div key={project.slug} className="lg:col-span-6">
-                <SelectedProjectCard project={project} index={index} />
-              </div>
-            ))}
-            {supportingProjects.slice(2).map((project, index) => (
-              <div key={project.slug} className="lg:col-span-6">
-                <SelectedProjectCard project={project} index={index + 2} />
+                <SelectedProjectCard project={project} />
               </div>
             ))}
           </div>
@@ -158,7 +165,7 @@ const Projects = () => {
               </div>
               <p className="max-w-[360px] text-[14px] leading-[24px] text-foreground/60">A few smaller tools, prototypes, and weekend projects I&apos;ve explored along the way.</p>
             </div>
-            <div className="mt-1">{experimentProjects.map((project, index) => <ExperimentRow key={project.slug} project={project} index={index} />)}</div>
+            <div className="mt-1">{experimentProjects.map((project) => <ExperimentRow key={project.slug} project={project} />)}</div>
           </section>
         )}
       </div>

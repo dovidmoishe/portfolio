@@ -4,14 +4,34 @@ export function createWorkViewModel(): WorkViewModel {
   return {
     works: [
       {
+        id: "oren",
+        role: "Co-founder & CTO",
+        company: "Oren",
+        link: "https://oren.finance",
+        logoSrc: "/projects/oren-logo.png",
+        duration: "Present",
+        summary:
+          "Lead engineering and help with marketing.",
+      },
+      {
         id: "nectarfi",
-        role: "Frontend/Mobile Engineer",
+        role: "Frontend / Mobile Engineer",
         company: "NectarFi",
         link: "https://nectarfi.finance",
         logoSrc: "/nectarfi.png",
-        duration: "2025 - Present",
+        duration: "2026 - Present",
         summary:
-          "Lead mobile & web (Expo, Next.js) - payments, real-time features, and on-chain infrastructure.",
+          "Build onboarding, savings, payments, and wallet flows in React Native and Expo. Diagnose Android crashes with Sentry and ship releases through EAS.",
+      },
+      {
+        id: "jurix",
+        role: "Full-Stack Engineer",
+        company: "UseJurix",
+        link: "https://usejurix.com",
+        logoSrc: "/projects/jurix-logo.jpg",
+        duration: "2026 - Present",
+        summary:
+          "Built the NestJS services behind a WhatsApp crypto assistant, including multichain wallets, payment webhooks, and internal admin tools.",
       },
       {
         id: "steadyxchange",
@@ -33,23 +53,16 @@ export function createWorkViewModel(): WorkViewModel {
         summary:
           "Worked on the Nova Solana wallet in React Native - trading, live prices, and on-chain flows.",
       },
-      // {
-      //   id: "jurix",
-      //   role: "Lead Developer",
-      //   company: "Jurix",
-      //   duration: "2025",
-      //   summary: "WhatsApp AI agent for multi-chain on-ramps and off-ramps.",
-      // },
       {
         id: "edulearn",
-        role: "Founder & CEO",
+        role: "Founder / Full-Stack Engineer",
         company: "EduLearn.fun",
         link: "https://edulearn.fun",
         logoSrc: "/edulear.jpg",
         logoSrcDark: "/edulearn-white.jpg",
         duration: "2025 - Present",
         summary:
-          "Built an AI learning agent for adaptive roadmaps, active-recall practice, accountability loops, and proof-of-work tracking.",
+          "Built the Expo app, Next.js site, and NestJS APIs behind an adaptive learning platform serving 1,600+ users.",
       },
       {
         id: "isitsafe",
@@ -57,9 +70,9 @@ export function createWorkViewModel(): WorkViewModel {
         company: "IsItSafe.io",
         link: "https://isitsafe.io",
         logoSrc: "/work/isitsafe.png",
-        duration: "2022 - 2025",
+        duration: "2022 - 2024",
         summary:
-          "Crypto trust & reviews platform - Next.js, TypeScript, Web3Auth.",
+          "Built reusable React and Next.js interfaces and improved accessibility, cross-browser behavior, and client-side performance.",
       },
       {
         id: "freelance",

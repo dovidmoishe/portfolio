@@ -8,11 +8,12 @@ export const profile = {
   fullName: "David Baiye",
   displayName: "Dave",
   role: "Fullstack Software Engineer",
-  location: "Lagos, Nigeria",
-  email: "hello@davidbaiye.com",
+  location: "Lokoja, Nigeria",
+  email: "ozerlihashem@gmail.com",
   image: "/hero/IMG000.jpg",
   sameAs: [
     "https://github.com/dovidmoishe",
+    "https://x.com/itsdavetech",
     "https://edulearn.fun",
     "https://isitsafe.io",
   ],
@@ -37,7 +38,7 @@ export const coreKeywords = [
   "hire fullstack developer",
   "hire React Native developer",
   "hire Solana developer",
-  "Lagos software engineer",
+  "Lokoja software engineer",
   "Nigeria software engineer",
 ];
 

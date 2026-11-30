@@ -1,5 +1,7 @@
 "use client";
 
+import { sectionEntrance } from "../sectionEntrance";
+
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -18,7 +20,7 @@ const Footer = () => {
     {
       name: "Twitter/X",
       icon: NewTwitterIcon,
-      url: "https://x.com/yourusername",
+      url: "https://x.com/itsdavetech",
     },
     {
       name: "Tiktok",
@@ -39,11 +41,8 @@ const Footer = () => {
 
   return (
     <motion.footer
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.4 }}
-      transition={{ duration: 0.45, ease: "easeOut" }}
-      className="py-8 md:py-10 lg:py-12 border-t border-border"
+      {...sectionEntrance}
+      className="motion-reduce:transform-none! py-8 md:py-10 lg:py-12 border-t border-border"
     >
       <div className="mx-auto flex w-full max-w-5xl flex-col items-center justify-between gap-4 px-6 sm:flex-row sm:gap-0 md:px-10">
         <p className="text-[13px] md:text-[14px] font-normal leading-[20px] md:leading-[21px] opacity-[0.7]">

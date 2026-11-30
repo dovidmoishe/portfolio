@@ -1,5 +1,7 @@
 "use client";
 
+import { sectionEntrance } from "../sectionEntrance";
+
 import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -26,23 +28,16 @@ const CTA = () => {
   return (
     <motion.section
       id="contact"
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.55, ease: "easeOut" }}
-      className="mt-[60px] md:mt-[80px] lg:mt-[100px] py-[50px] md:py-[65px] lg:py-[80px]"
+      {...sectionEntrance}
+      className="motion-reduce:transform-none! mt-[60px] md:mt-[80px] lg:mt-[100px] py-[50px] md:py-[65px] lg:py-[80px]"
     >
       <div className="mx-auto w-full max-w-5xl px-6 md:px-10">
         <div className="max-w-[720px]">
-          <motion.h2
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
+          <h2
             className="font-serif text-[32px] md:text-[40px] lg:text-[48px] font-bold leading-tight"
           >
             Get in touch
-          </motion.h2>
+          </h2>
 
           <p className="mt-4 md:mt-5 text-[15px] md:text-[16px] lg:text-[18px] leading-[24px] md:leading-[26px] lg:leading-[28px] text-foreground/70 max-w-[640px]">
             I&apos;m always interested in exploring new opportunities,

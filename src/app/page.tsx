@@ -1,4 +1,5 @@
 import Navbar from "@/../components/Home/NavBar/Navbar";
+import SkillsSlider from "@/../components/Home/Hero/SkillsSlider";
 import Hero from "@/../components/Home/Hero/Hero";
 import About from "@/../components/Home/About/About";
 import Projects from "@/../components/Home/Projects/Projects";
@@ -24,7 +25,7 @@ export default function Home() {
         email: profile.email,
         address: {
           "@type": "PostalAddress",
-          addressLocality: "Lagos",
+          addressLocality: "Lokoja",
           addressCountry: "NG",
         },
         sameAs: profile.sameAs,
@@ -85,6 +86,9 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Projects />
+      <div className="mx-auto mt-12 w-full max-w-5xl px-6 md:px-10">
+        <SkillsSlider />
+      </div>
       <About />
       <Work />
       {/* <Testimonials /> */}

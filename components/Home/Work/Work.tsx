@@ -1,5 +1,7 @@
 "use client";
 
+import { sectionEntrance } from "../sectionEntrance";
+
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,11 +18,8 @@ const Work = () => {
   return (
     <motion.div
       id="work"
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.55, ease: "easeOut" }}
-      className="mt-[60px] md:mt-[80px] lg:mt-[100px]"
+      {...sectionEntrance}
+      className="motion-reduce:transform-none! mt-[60px] md:mt-[80px] lg:mt-[100px]"
     >
       <div className="mx-auto w-full max-w-5xl px-6 md:px-10">
         <div className="flex flex-col gap-1">
@@ -36,10 +35,6 @@ const Work = () => {
           {works.map((work) => (
             <motion.li
               key={work.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.35 }}
-              transition={{ duration: 0.35, ease: "easeOut" }}
               whileHover={{ x: 2 }}
               className="flex flex-col gap-3 py-4 first:pt-0 sm:flex-row sm:items-start sm:justify-between sm:gap-6"
             >

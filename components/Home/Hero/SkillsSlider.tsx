@@ -3,19 +3,68 @@
 import type { CSSProperties } from "react";
 import { useState, useEffect } from "react";
 
+import { FaGithub, FaNodeJs, FaReact } from "react-icons/fa6";
+import {
+  SiDrizzle,
+  SiExpo,
+  SiFastify,
+  SiSentry,
+  SiAntdesign,
+  SiDocker,
+  SiExpress,
+  SiGo,
+  SiJavascript,
+  SiMongodb,
+  SiNestjs,
+  SiPostgresql,
+  SiRedis,
+  SiRedux,
+  SiRust,
+  SiSolana,
+  SiSupabase,
+  SiTailwindcss,
+  SiTypescript,
+  SiWeb3Dotjs,
+} from "react-icons/si";
+import { RiNextjsFill } from "react-icons/ri";
+
 interface Skill {
   icon: React.ReactNode;
   name: string;
 }
 
-interface SkillsSliderProps {
-  skills: Skill[];
-}
+const skills: Skill[] = [
+  { icon: <FaReact />, name: "React" },
+  { icon: <FaReact />, name: "React Native" },
+  { icon: <FaNodeJs />, name: "Node.js" },
+  { icon: <SiNestjs />, name: "NestJS" },
+  { icon: <SiDocker />, name: "Docker" },
+  { icon: <SiGo />, name: "Golang" },
+  { icon: <SiRust />, name: "Rust" },
+  { icon: <SiPostgresql />, name: "PostgreSQL" },
+  { icon: <SiMongodb />, name: "MongoDB" },
+  { icon: <SiSolana />, name: "Solana" },
+  { icon: <SiJavascript />, name: "Javascript" },
+  { icon: <SiTypescript />, name: "Typescript" },
+  { icon: <RiNextjsFill />, name: "Next.js" },
+  { icon: <SiTailwindcss />, name: "TailwindCSS" },
+  { icon: <SiExpress />, name: "Express" },
+  { icon: <SiExpo />, name: "Expo" },
+  { icon: <SiDrizzle />, name: "Drizzle ORM" },
+  { icon: <SiFastify />, name: "Fastify" },
+  { icon: <SiSentry />, name: "Sentry" },
+  { icon: <SiSupabase />, name: "Supabase" },
+  { icon: <SiRedux />, name: "Redux" },
+  { icon: <FaGithub />, name: "GitHub" },
+  { icon: <SiAntdesign />, name: "AntDesign" },
+  { icon: <SiWeb3Dotjs />, name: "Web3" },
+  { icon: <SiRedis />, name: "Redis" },
+];
 
 const MOBILE_SEC = 50;
 const DESKTOP_SEC = 85;
 
-export default function SkillsSlider({ skills }: SkillsSliderProps) {
+export default function SkillsSlider() {
   const repeated = [...skills, ...skills];
   const [isMobile, setIsMobile] = useState(false);
 
