@@ -1,36 +1,51 @@
 import type { WorkExperience } from "@/features/work/types";
 import { Logo } from "./primitives";
 
-const stats = [
-  { logo: "/edulear.jpg", name: "EduLearn", handle: "edulearn.fun", value: "3K+", unit: "learners", foot: "web & mobile", href: "https://edulearn.fun" },
-  { logo: "/dave.jpg", name: "Shipping", handle: "since 2021", value: "5+", unit: "years", foot: "mobile, web & backend", href: "/resume" },
-  { logo: "/dave.jpg", name: "Freelance", handle: "independent", value: "15+", unit: "clients", foot: "full-stack builds", href: "https://cal.com/itsdavetech/30min" },
-];
-
-export function Stats() {
+export function Stats({ contributions }: { contributions: number | null }) {
+  const stats = [
+    { label: "GitHub", value: contributions ? contributions.toLocaleString("en-US") : "3K+", unit: "contributions this year", href: "https://github.com/dovidmoishe" },
+    { label: "Pull requests", value: "80+", unit: "merged across teams & OSS", href: "https://github.com/pulls?q=is%3Apr+author%3Adovidmoishe+is%3Amerged" },
+    { label: "EduLearn", value: "3K+", unit: "learners on web & mobile", href: "https://edulearn.fun" },
+    { label: "Experience", value: "5+", unit: "years shipping software", href: "/resume" },
+  ];
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       {stats.map((stat) => (
         <a
-          key={stat.name}
+          key={stat.label}
           href={stat.href}
           {...(stat.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-          className="group rounded-[12px] border border-border bg-surface p-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-shadow hover:shadow-[0_6px_20px_-8px_rgba(0,0,0,0.15)]"
+          className="group rounded-[12px] border border-border bg-surface p-3.5 transition-shadow hover:shadow-[0_6px_20px_-8px_rgba(0,0,0,0.15)]"
         >
-          <div className="flex items-start gap-2.5">
-            <Logo src={stat.logo} size={24} />
-            <div className="min-w-0 flex-1 leading-tight">
-              <p className="text-[13px] text-foreground">{stat.name}</p>
-              <p className="font-mono text-[10px] text-foreground/40">{stat.handle}</p>
-            </div>
-            <span className="text-[12px] text-foreground/35 transition-colors group-hover:text-foreground">↗</span>
-          </div>
-          <p className="mt-5 text-[28px] leading-none tracking-tight text-foreground tabular-nums">{stat.value}</p>
-          <p className="mt-1.5 text-[13px] text-foreground/50">{stat.unit}</p>
-          <div className="mt-4 border-t border-dashed border-border pt-2.5 text-[11px] text-foreground/45">{stat.foot}</div>
+          <p className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.1em] text-foreground/40">
+            {stat.label}
+            <span className="transition-colors group-hover:text-foreground">↗</span>
+          </p>
+          <p className="mt-4 text-[26px] leading-none tracking-tight text-foreground tabular-nums">{stat.value}</p>
+          <p className="mt-2 text-[12px] leading-4 text-foreground/50">{stat.unit}</p>
         </a>
       ))}
     </div>
+  );
+}
+
+const stack = [
+  { area: "Mobile", items: "React Native · Expo · Reanimated · Swift · SwiftUI · Kotlin · EAS" },
+  { area: "Web", items: "TypeScript · React · Next.js · Tailwind CSS" },
+  { area: "Backend", items: "NestJS · Fastify · Axum · Go · PostgreSQL · Redis · Drizzle · Docker" },
+  { area: "AI & chain", items: "LLM tool calling · agent workflows · MCP · Solana · Anchor · Privy" },
+];
+
+export function Stack() {
+  return (
+    <dl className="flex flex-col">
+      {stack.map((row) => (
+        <div key={row.area} className="flex flex-col gap-1 border-b border-dashed border-border py-3 last:border-b-0 sm:flex-row sm:gap-6">
+          <dt className="w-24 shrink-0 font-mono text-[11px] uppercase tracking-[0.1em] text-foreground/40 sm:pt-0.5">{row.area}</dt>
+          <dd className="text-[14px] leading-6 text-foreground/75">{row.items}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
