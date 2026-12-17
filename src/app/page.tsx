@@ -3,6 +3,7 @@ import SkillsSlider from "@/../components/Home/Hero/SkillsSlider";
 import Hero from "@/../components/Home/Hero/Hero";
 import About from "@/../components/Home/About/About";
 import Projects from "@/../components/Home/Projects/Projects";
+import Building from "../../components/Home/Building/Building";
 import Work from "../../components/Home/Work/Work";
 import CTA from "../../components/Home/CTA/CTA";
 import Footer from "../../components/Home/Footer/Footer";
@@ -85,6 +86,7 @@ export default function Home() {
       />
       <Navbar />
       <Hero />
+      <Building />
       <Projects />
       <div className="mx-auto mt-12 w-full max-w-5xl px-6 md:px-10">
         <SkillsSlider />

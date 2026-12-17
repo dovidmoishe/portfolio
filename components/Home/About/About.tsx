@@ -3,7 +3,6 @@
 import { sectionEntrance } from "../sectionEntrance";
 
 import Image from "next/image";
-import Listening from "./Listening";
 import { motion } from "framer-motion";
 import { getAboutViewModel } from "@/features/about/store";
 import { AboutPhoto } from "@/features/about/types";
@@ -63,7 +62,6 @@ function About() {
           ))}
         </div>
       </div>
-      <Listening />
     </section>
   );
 }

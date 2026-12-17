@@ -9,6 +9,8 @@ import {
   Download04Icon,
 } from "@hugeicons/core-free-icons";
 import { getHeroViewModel } from "@/features/hero/store";
+import PhoneStack from "./PhoneStack";
+import NowStrip from "./NowStrip";
 
 function Hero() {
   const heroData = getHeroViewModel();
@@ -18,7 +20,8 @@ function Hero() {
       id="hero"
       className="overflow-x-hidden pt-24 md:pt-28 lg:pt-32"
     >
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-6 md:gap-10 md:px-10">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-6 md:px-10">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-6">
         <div className="flex w-full max-w-3xl flex-col items-start">
 
           <h1
@@ -65,7 +68,9 @@ function Hero() {
             </motion.a>
           </div>
         </div>
-
+        <PhoneStack />
+        </div>
+        <NowStrip />
       </div>
     </div>
   );
