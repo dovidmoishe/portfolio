@@ -62,7 +62,7 @@ export function createWorkViewModel(): WorkViewModel {
         logoSrcDark: "/edulearn-white.jpg",
         duration: "2025 - Present",
         summary:
-          "Built the Expo app, Next.js site, and NestJS APIs behind an adaptive learning platform serving 1,600+ users.",
+          "Built the Expo app, Next.js site, and NestJS APIs behind an adaptive learning platform serving 3,000+ users.",
       },
       {
         id: "isitsafe",

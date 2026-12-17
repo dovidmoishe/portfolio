@@ -11,7 +11,7 @@ export function createProjectsViewModel(): ProjectsViewModel {
         shortDescription:
           "An AI-powered learning platform for Web3 and real-world skills.",
         fullDescription:
-          "EduLearn serves 1,600+ users across web and mobile. It helps people learn Web3 and other skills with a personalized AI learning agent. Learners can follow adaptive roadmaps, practice with generated quizzes and flashcards, stay consistent with revision sessions and reminders, and turn completed work into visible proof-of-work.",
+          "EduLearn serves 3,000+ users across web and mobile. It helps people learn Web3 and other skills with a personalized AI learning agent. Learners can follow adaptive roadmaps, practice with generated quizzes and flashcards, stay consistent with revision sessions and reminders, and turn completed work into visible proof-of-work.",
         year: "2025",
         type: "Web3 Education",
         client: "Personal Project",
