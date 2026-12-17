@@ -133,12 +133,12 @@ export default async function Home() {
           </div>
         </Section>
 
-        <Section label="Experiments" aside={<MonoAside href="https://github.com/dovidmoishe?tab=repositories">All repos</MonoAside>}>
-          <ExperimentGrid />
-        </Section>
-
         <Section label="Stack">
           <Stack />
+        </Section>
+
+        <Section label="Experiments" aside={<MonoAside href="https://github.com/dovidmoishe?tab=repositories">All repos</MonoAside>}>
+          <ExperimentGrid />
         </Section>
 
         <Footer />
