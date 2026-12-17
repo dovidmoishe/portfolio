@@ -49,8 +49,6 @@ export const experiments: Experiment[] = [
   { name: "Agentic Wallet", description: "AI Solana wallet with spend caps.", language: "TypeScript", href: "https://github.com/dovidmoishe/agentic_wallet", stars: 26 },
   { name: "Pocket Codex", description: "Self-hosted desk for the Codex CLI.", language: "Rust", href: "https://github.com/dovidmoishe/pocket-codex" },
   { name: "Solana State", description: "Live Solana network health dashboard.", language: "Python", href: "https://solana.itsdavetech.me/" },
-  { name: "AI Cost Router", description: "Skips LLM calls a tutor doesn't need.", language: "Go", href: "https://github.com/dovidmoishe/ai-cost-router" },
-  { name: "30 Days of Rust & Solana", description: "Learning Solana in public.", language: "Rust", href: "https://github.com/dovidmoishe/30DaysOfRustAndSolana" },
 ];
 
 export const languageColors: Record<Experiment["language"], string> = {
