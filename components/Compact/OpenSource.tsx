@@ -46,76 +46,62 @@ export function ContributionGraph({ calendar }: { calendar: ContributionCalendar
 }
 
 export function OpenSourceRepos() {
+  const pullRequests = openSource
+    .flatMap((repo) => repo.pullRequests.map((pr) => ({ ...pr, repo: repo.name, logo: repo.logo })))
+    .sort((a, b) => (a.state === b.state ? 0 : a.state === "merged" ? -1 : 1));
+  const shown = pullRequests.slice(0, 4);
+  const hidden = pullRequests.length - shown.length;
   return (
-    <div className="flex flex-col gap-4">
-      {openSource.map((repo) => {
-        const merged = repo.pullRequests.filter((pr) => pr.state === "merged").length;
-        const open = repo.pullRequests.length - merged;
-        return (
-          <article key={repo.name} className="rounded-[14px] border border-border bg-surface">
-            <a href={repo.repoUrl} target="_blank" rel="noreferrer" className="group flex items-center gap-3 border-b border-border p-4">
-              <Image src={repo.logo} alt="" width={64} height={64} className="h-8 w-8 rounded-[8px]" />
-              <div className="min-w-0 flex-1">
-                <p className="text-[15px] text-foreground group-hover:underline group-hover:decoration-dotted group-hover:underline-offset-4">{repo.name}</p>
-                <p className="truncate text-[13px] text-foreground/50">{repo.summary}</p>
-              </div>
-              <p className="hidden shrink-0 font-mono text-[11px] text-foreground/45 sm:block">
-                {merged > 0 && <span className="text-violet-600 dark:text-violet-400">{merged} merged</span>}
-                {merged > 0 && open > 0 && " · "}
-                {open > 0 && <span>{open} in review</span>}
-              </p>
-            </a>
-            <ul className="p-2">
-              {repo.pullRequests.map((pr) => (
-                <li key={pr.number}>
-                  <a href={pr.url} target="_blank" rel="noreferrer" className="group flex items-center gap-3 rounded-[8px] px-2 py-2 transition-colors hover:bg-foreground/[0.04]">
-                    <span
-                      className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] ${
-                        pr.state === "merged"
-                          ? "bg-violet-500/12 text-violet-700 dark:text-violet-300"
-                          : "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300"
-                      }`}
-                    >
-                      {pr.state}
-                    </span>
-                    <span className="min-w-0 flex-1 truncate text-[14px] text-foreground/75 group-hover:text-foreground">{pr.title}</span>
-                    <span className="shrink-0 font-mono text-[11px] text-foreground/35">#{pr.number}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </article>
-        );
-      })}
-    </div>
+    <ul className="-mx-2 flex flex-col">
+      {shown.map((pr) => (
+        <li key={`${pr.repo}-${pr.number}`}>
+          <a href={pr.url} target="_blank" rel="noreferrer" className="group flex items-center gap-3 rounded-[10px] px-2 py-2.5 transition-colors hover:bg-foreground/[0.04]">
+            <Image src={pr.logo} alt={pr.repo} width={44} height={44} className="h-[22px] w-[22px] shrink-0 rounded-[6px]" />
+            <span className="min-w-0 flex-1 truncate text-[14px] text-foreground/75 group-hover:text-foreground">{pr.title}</span>
+            <span
+              className={`shrink-0 font-mono text-[11px] ${pr.state === "merged" ? "text-violet-600 dark:text-violet-400" : "text-foreground/35"}`}
+            >
+              {pr.state === "merged" ? "merged" : "in review"}
+            </span>
+          </a>
+        </li>
+      ))}
+      {hidden > 0 && (
+        <li>
+          <a
+            href="https://github.com/pulls?q=is%3Apr+author%3Adovidmoishe+org%3ACapSoftware+org%3Asolana-foundation"
+            target="_blank"
+            rel="noreferrer"
+            className="block px-2 pt-2 text-[13px] text-foreground/40 transition-colors hover:text-foreground"
+          >
+            +{hidden} more ↗
+          </a>
+        </li>
+      )}
+    </ul>
   );
 }
 
 export function ExperimentGrid() {
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+    <ul className="-mx-2 grid grid-cols-1 sm:grid-cols-2 sm:gap-x-4">
       {experiments.map((experiment) => (
-        <a
-          key={experiment.name}
-          href={experiment.href}
-          target="_blank"
-          rel="noreferrer"
-          className="group flex flex-col rounded-[12px] border border-border bg-surface p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-12px_rgba(0,0,0,0.18)]"
-        >
-          <div className="flex items-baseline justify-between gap-3">
-            <p className="text-[15px] text-foreground">{experiment.name}</p>
-            <span className="text-[12px] text-foreground/30 transition-colors group-hover:text-foreground">↗</span>
-          </div>
-          <p className="mt-1.5 flex-1 text-[13px] leading-5 text-foreground/55">{experiment.description}</p>
-          <p className="mt-4 flex items-center gap-3 font-mono text-[11px] text-foreground/45">
-            <span className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: languageColors[experiment.language] }} />
-              {experiment.language}
+        <li key={experiment.name}>
+          <a
+            href={experiment.href}
+            target="_blank"
+            rel="noreferrer"
+            className="group flex flex-col rounded-[10px] px-2 py-2.5 transition-colors hover:bg-foreground/[0.04]"
+          >
+            <span className="flex items-center gap-2 text-[14px] text-foreground">
+              <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: languageColors[experiment.language] }} aria-hidden="true" />
+              {experiment.name}
+              {experiment.stars ? <span className="font-mono text-[11px] text-foreground/40">★ {experiment.stars}</span> : null}
             </span>
-            {experiment.stars ? <span>★ {experiment.stars}</span> : null}
-          </p>
-        </a>
+            <span className="mt-0.5 truncate pl-4 text-[13px] text-foreground/45">{experiment.description}</span>
+          </a>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

@@ -3,37 +3,29 @@ import { Logo } from "./primitives";
 
 export function Stats({ contributions }: { contributions: number | null }) {
   const stats = [
-    { label: "GitHub", value: contributions ? contributions.toLocaleString("en-US") : "3K+", unit: "contributions this year", href: "https://github.com/dovidmoishe" },
-    { label: "Pull requests", value: "80+", unit: "merged across teams & OSS", href: "https://github.com/pulls?q=is%3Apr+author%3Adovidmoishe+is%3Amerged" },
-    { label: "EduLearn", value: "3K+", unit: "learners on web & mobile", href: "https://edulearn.fun" },
-    { label: "Experience", value: "5+", unit: "years shipping software", href: "/resume" },
+    { value: contributions ? contributions.toLocaleString("en-US") : "3K+", label: "contributions this year" },
+    { value: "80+", label: "merged PRs" },
+    { value: "3K+", label: "EduLearn learners" },
+    { value: "5+", label: "years shipping" },
   ];
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+    <dl className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
       {stats.map((stat) => (
-        <a
-          key={stat.label}
-          href={stat.href}
-          {...(stat.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-          className="group rounded-[12px] border border-border bg-surface p-3.5 transition-shadow hover:shadow-[0_6px_20px_-8px_rgba(0,0,0,0.15)]"
-        >
-          <p className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.1em] text-foreground/40">
-            {stat.label}
-            <span className="transition-colors group-hover:text-foreground">↗</span>
-          </p>
-          <p className="mt-4 text-[26px] leading-none tracking-tight text-foreground tabular-nums">{stat.value}</p>
-          <p className="mt-2 text-[12px] leading-4 text-foreground/50">{stat.unit}</p>
-        </a>
+        <div key={stat.label}>
+          <dt className="sr-only">{stat.label}</dt>
+          <dd className="text-[24px] leading-none tracking-tight text-foreground tabular-nums">{stat.value}</dd>
+          <dd className="mt-1.5 text-[12px] text-foreground/45">{stat.label}</dd>
+        </div>
       ))}
-    </div>
+    </dl>
   );
 }
 
 const stack = [
-  { area: "Mobile", items: "React Native · Expo · Reanimated · Swift · SwiftUI · Kotlin · EAS" },
-  { area: "Web", items: "TypeScript · React · Next.js · Tailwind CSS" },
-  { area: "Backend", items: "NestJS · Fastify · Axum · Go · PostgreSQL · Redis · Drizzle · Docker" },
-  { area: "AI & chain", items: "LLM tool calling · agent workflows · MCP · Solana · Anchor · Privy" },
+  { area: "Mobile", items: "React Native · Expo · Swift · SwiftUI" },
+  { area: "Web", items: "TypeScript · React · Next.js" },
+  { area: "Backend", items: "Rust · NestJS · Go · PostgreSQL · Redis" },
+  { area: "AI & chain", items: "Agents · MCP · Solana · Anchor" },
 ];
 
 export function Stack() {
@@ -51,10 +43,10 @@ export function Stack() {
 
 export function WorkRows({ works }: { works: WorkExperience[] }) {
   return (
-    <ul className="flex flex-col gap-5">
+    <ul className="flex flex-col gap-3.5">
       {works.map((work) => (
-        <li key={work.id} className="flex gap-3">
-          <Logo src={work.logoSrc} size={26} scale={work.id === "jurix" ? 2.25 : undefined} className="mt-0.5 rounded-[7px]" />
+        <li key={work.id} className="flex items-center gap-3">
+          <Logo src={work.logoSrc} size={22} scale={work.id === "jurix" ? 2.25 : undefined} className="rounded-[6px]" />
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline justify-between gap-4">
               <p className="truncate text-[15px] text-foreground">
@@ -66,23 +58,7 @@ export function WorkRows({ works }: { works: WorkExperience[] }) {
               </p>
               <span className="shrink-0 font-mono text-[11px] text-foreground/40">{work.duration}</span>
             </div>
-            <p className="mt-1 text-[13px] leading-5 text-foreground/50">{work.summary}</p>
           </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-export function LinkList({ items }: { items: { title: string; href: string; meta: string }[] }) {
-  return (
-    <ul className="flex flex-col">
-      {items.map((item) => (
-        <li key={item.href}>
-          <a href={item.href} target="_blank" rel="noreferrer" className="group flex items-baseline justify-between gap-4 py-2">
-            <span className="truncate text-[15px] text-foreground/80 transition-colors group-hover:text-foreground">{item.title}</span>
-            <span className="shrink-0 font-mono text-[11px] text-foreground/40">{item.meta}</span>
-          </a>
         </li>
       ))}
     </ul>

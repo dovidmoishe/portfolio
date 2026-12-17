@@ -21,7 +21,7 @@ export const openSource: OpenSourceRepo[] = [
     name: "Cap",
     logo: "/oss/cap.png",
     repoUrl: "https://github.com/CapSoftware/Cap",
-    summary: "Open-source screen recorder. Rust and GPUI work on the desktop editor.",
+    summary: "Open-source screen recorder",
     pullRequests: [
       { number: 3289, title: "Show clip cards in the editor clips sidebar", state: "merged", url: "https://github.com/CapSoftware/Cap/pull/3289" },
       { number: 2786, title: "Import desktop wallpaper on Windows", state: "merged", url: "https://github.com/CapSoftware/Cap/pull/2786" },
@@ -43,14 +43,14 @@ export const openSource: OpenSourceRepo[] = [
 ];
 
 export const experiments: Experiment[] = [
-  { name: "video-mcp", description: "Local MCP server that lets coding agents watch video: frames, filmstrips, crops, OCR and speech.", language: "Rust", href: "https://github.com/dovidmoishe/video-mcp" },
-  { name: "Hiosis", description: "Turns any game into an esports event, with a Solana prediction market for every knockout match.", language: "TypeScript", href: "https://github.com/dovidmoishe/hiosis" },
-  { name: "Ember Rift", description: "A 3D 1v1 sky-arena fighter in Bevy that runs natively and in the browser via WASM.", language: "Rust", href: "https://github.com/dovidmoishe/immortalz-arena" },
-  { name: "Agentic Wallet", description: "Gemini-powered Solana wallet agent with encrypted keys, spend caps and guarded Jupiter swaps.", language: "TypeScript", href: "https://github.com/dovidmoishe/agentic_wallet", stars: 26 },
-  { name: "Pocket Codex", description: "Self-hosted creative desk for the Codex CLI. Rust server, static frontend, no database.", language: "Rust", href: "https://github.com/dovidmoishe/pocket-codex" },
-  { name: "Solana State", description: "Automated dashboard for Solana network health, validators and ecosystem activity.", language: "Python", href: "https://solana.itsdavetech.me/" },
-  { name: "AI Cost Router", description: "Go service that decides whether a tutor chat message needs an LLM call or a canned reply.", language: "Go", href: "https://github.com/dovidmoishe/ai-cost-router" },
-  { name: "30 Days of Rust & Solana", description: "A public challenge to learn, document and build on Solana in Rust.", language: "Rust", href: "https://github.com/dovidmoishe/30DaysOfRustAndSolana" },
+  { name: "video-mcp", description: "Lets coding agents watch video.", language: "Rust", href: "https://github.com/dovidmoishe/video-mcp" },
+  { name: "Hiosis", description: "Esports brackets with prediction markets.", language: "TypeScript", href: "https://github.com/dovidmoishe/hiosis" },
+  { name: "Ember Rift", description: "3D arena fighter in Bevy and WASM.", language: "Rust", href: "https://github.com/dovidmoishe/immortalz-arena" },
+  { name: "Agentic Wallet", description: "AI Solana wallet with spend caps.", language: "TypeScript", href: "https://github.com/dovidmoishe/agentic_wallet", stars: 26 },
+  { name: "Pocket Codex", description: "Self-hosted desk for the Codex CLI.", language: "Rust", href: "https://github.com/dovidmoishe/pocket-codex" },
+  { name: "Solana State", description: "Live Solana network health dashboard.", language: "Python", href: "https://solana.itsdavetech.me/" },
+  { name: "AI Cost Router", description: "Skips LLM calls a tutor doesn't need.", language: "Go", href: "https://github.com/dovidmoishe/ai-cost-router" },
+  { name: "30 Days of Rust & Solana", description: "Learning Solana in public.", language: "Rust", href: "https://github.com/dovidmoishe/30DaysOfRustAndSolana" },
 ];
 
 export const languageColors: Record<Experiment["language"], string> = {

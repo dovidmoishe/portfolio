@@ -13,8 +13,8 @@ export default function Hero() {
       <h2 className="mt-5 font-serif text-[40px] leading-[1.05] tracking-[-0.01em] text-foreground sm:text-[52px]">
         I build mobile apps, AI agents <span className="text-foreground/40">and products on Solana.</span>
       </h2>
-      <p className="mt-5 max-w-[520px] text-[15px] leading-[1.7] text-foreground/65">
-        Software engineer with 5+ years across React Native, Swift, Next.js, Rust and NestJS. I take products from first commit to production.
+      <p className="mt-4 max-w-[460px] text-[15px] leading-[1.7] text-foreground/65">
+        5+ years taking products from first commit to production. Co-founder & CTO at Oren.
       </p>
       <div className="mt-7 flex flex-wrap items-center gap-2.5">
         <a

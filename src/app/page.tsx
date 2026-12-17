@@ -2,12 +2,11 @@ import Header from "../../components/Compact/Header";
 import BuildingCards from "../../components/Compact/BuildingCards";
 import ProjectRows from "../../components/Compact/ProjectRows";
 import Footer from "../../components/Compact/Footer";
-import NowStrip from "../../components/Home/Hero/NowStrip";
 import { Stack, Stats, WorkRows } from "../../components/Compact/Lists";
 import Hero from "../../components/Compact/Hero";
 import { ContributionGraph, ExperimentGrid, OpenSourceRepos } from "../../components/Compact/OpenSource";
 import { getContributionCalendar } from "@/features/opensource/contributions";
-import { InlineLink, MonoAside, Section } from "../../components/Compact/primitives";
+import { MonoAside, Section } from "../../components/Compact/primitives";
 import { getWorkViewModel } from "@/features/work/store";
 import { absoluteUrl, expertise, profile, siteUrl } from "@/lib/seo";
 import { getProjectsViewModel } from "@/features/projects/store";
@@ -95,22 +94,7 @@ export default async function Home() {
         <Header />
         <Hero />
 
-        <div className="mt-10 space-y-4 text-[15px] leading-[1.7] text-foreground/70">
-          <p>
-            I&apos;m co-founder and CTO at{" "}
-            <InlineLink href="https://oren.finance" logo="/projects/oren-logo.png">Oren</InlineLink> and I ship payments and wallets in React Native at{" "}
-            <InlineLink href="https://nectarfi.finance" logo="/nectarfi.png">NectarFi</InlineLink>. On the side I&apos;m building{" "}
-            <InlineLink href="https://tryraz.dev" logo="/projects/raz-logo.svg">raz</InlineLink> and{" "}
-            <InlineLink href="https://withlogos.app" logo="/projects/logos-logo.png">Logos</InlineLink>, and I founded{" "}
-            <InlineLink href="https://edulearn.fun" logo="/edulear.jpg">EduLearn</InlineLink>, where 3,000+ people learn with AI tutors.
-          </p>
-        </div>
-
-        <div className="mt-8">
-          <NowStrip stacked />
-        </div>
-
-        <div className="mt-10">
+        <div className="mt-12">
           <Stats contributions={calendar?.total ?? null} />
         </div>
 
@@ -127,7 +111,7 @@ export default async function Home() {
         </Section>
 
         <Section label="Open source" aside={<MonoAside href="https://github.com/dovidmoishe">GitHub</MonoAside>}>
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-5">
             {calendar && <ContributionGraph calendar={calendar} />}
             <OpenSourceRepos />
           </div>
