@@ -69,7 +69,7 @@ export function OpenSourceRepos() {
       {hidden > 0 && (
         <li>
           <a
-            href="https://github.com/pulls?q=is%3Apr+author%3Adovidmoishe+org%3ACapSoftware+org%3Asolana-foundation"
+            href="https://github.com/search?q=is%3Apr+author%3Adovidmoishe+org%3ACapSoftware+org%3Asolana-foundation&type=pullrequests&s=created&o=desc"
             target="_blank"
             rel="noreferrer"
             className="block px-2 pt-2 text-[13px] text-foreground/40 transition-colors hover:text-foreground"
