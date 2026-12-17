@@ -125,6 +125,58 @@ export function createProjectsViewModel(): ProjectsViewModel {
         collection: "selected",
       },
       {
+        slug: "raz",
+        name: "raz",
+        description:
+          "A mobile app for running Claude and Codex coding agents on a remote computer, watching the browser live and reviewing changes from your phone.",
+        shortDescription:
+          "Run Claude and Codex coding agents from your phone.",
+        fullDescription:
+          "raz puts coding agents in your pocket. Give Claude or Codex a task from your phone, let it work on a remote computer, watch the browser live or take control when it needs you, then review the diff and open a pull request on GitHub. I'm building the Expo mobile app, the Rust/Axum control API with PostgreSQL, and the daemon that runs agents on hosted or bring-your-own machines.",
+        year: "2026",
+        type: "AI Coding Agents",
+        client: "Product",
+        technologies: [
+          { name: "Rust", icon: "rust" },
+          { name: "Expo", icon: "react" },
+          { name: "React Native", icon: "react" },
+          { name: "TypeScript", icon: "typescript" },
+          { name: "PostgreSQL", icon: "postgresql" },
+          { name: "Next.js", icon: "nextjs" },
+        ],
+        link: "https://tryraz.dev",
+        previewImage: "/projects/raz.webp",
+        previewFit: "contain",
+        logoSrc: "/projects/raz-logo.svg",
+        collection: "selected",
+      },
+      {
+        slug: "logos",
+        name: "Logos",
+        description:
+          "A phone app that filters adult sites, builds a daily Scripture habit and shares weekly check-ins with an accountability partner.",
+        shortDescription:
+          "Phone boundaries, Scripture and accountability.",
+        fullDescription:
+          "Logos helps people keep healthier phone boundaries. It filters adult sites with DNS protection on Wi-Fi and cellular, adds a pause before chosen apps, offers a verse-at-a-time Scripture reader, and lets users share a private weekly report with someone they trust. I built the native SwiftUI iPhone app with Keychain integration and device-level protection, the Next.js dashboard, and the NestJS API with Drizzle and PostgreSQL.",
+        year: "2026",
+        type: "Native iOS & Full-Stack",
+        client: "Product",
+        technologies: [
+          { name: "Swift", icon: "swift" },
+          { name: "SwiftUI", icon: "swift" },
+          { name: "Next.js", icon: "nextjs" },
+          { name: "NestJS", icon: "nestjs" },
+          { name: "PostgreSQL", icon: "postgresql" },
+          { name: "Drizzle ORM", icon: "postgresql" },
+        ],
+        link: "https://withlogos.app",
+        previewImage: "/projects/logos.webp",
+        previewFit: "contain",
+        logoSrc: "/projects/logos-logo.png",
+        collection: "selected",
+      },
+      {
         slug: "steadyxchange",
         name: "SteadyXchange",
         description:

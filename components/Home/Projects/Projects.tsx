@@ -11,7 +11,7 @@ import { getProjectsViewModel } from "@/features/projects/store";
 import HugeiconsIcon from "@/components/HugeiconsIcon";
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 
-const selectedOrder = ["nectarfi", "jurix", "edulearn", "steadyxchange", "isitsafe"];
+const selectedOrder = ["nectarfi", "raz", "logos", "jurix", "edulearn", "steadyxchange", "isitsafe"];
 
 const ProjectLink = ({ project, light = false }: { project: Project; light?: boolean }) => (
   <Link
@@ -143,7 +143,7 @@ const Projects = () => {
         )}
 
         {featuredProject && (
-          <div className="mt-4 grid grid-cols-1 items-stretch gap-4 md:mt-5 md:gap-5 lg:grid-cols-12 lg:grid-rows-[220px_220px_250px]">
+          <div className="mt-4 grid grid-cols-1 items-stretch gap-4 md:mt-5 md:gap-5 lg:grid-cols-12 lg:grid-rows-[220px_220px_250px_250px]">
             <div className="lg:col-span-6 lg:row-span-2">
               <FeaturedProjectCard project={featuredProject} />
             </div>
