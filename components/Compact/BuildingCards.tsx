@@ -65,8 +65,8 @@ function AppIcon({ src, size }: { src: string; size: string }) {
 function Caption({ card }: { card: Card }) {
   return (
     <div className="mt-3 flex items-baseline justify-between gap-3">
-      <p className="min-w-0 text-[14px] leading-6">
-        <span className="font-medium text-foreground">{card.name}</span>
+      <p className="min-w-0 text-[12px] leading-5">
+        <span className="text-foreground">{card.name}</span>
         <span className="text-foreground/50"> — {card.line}</span>
       </p>
       <a
@@ -83,7 +83,7 @@ function Caption({ card }: { card: Card }) {
 }
 
 const frame =
-  "relative block overflow-hidden rounded-[14px] border border-border bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "relative block overflow-hidden rounded-[12px] border border-border bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 export default function BuildingCards() {
   return (

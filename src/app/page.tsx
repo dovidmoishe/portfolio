@@ -2,6 +2,7 @@ import Header from "../../components/Compact/Header";
 import BuildingCards from "../../components/Compact/BuildingCards";
 import ProjectRows from "../../components/Compact/ProjectRows";
 import Footer from "../../components/Compact/Footer";
+import Reveal from "../../components/Compact/Reveal";
 import { Stack, Stats, WorkRows } from "../../components/Compact/Lists";
 import Hero from "../../components/Compact/Hero";
 import { ContributionGraph, ExperimentGrid, OpenSourceRepos } from "../../components/Compact/OpenSource";
@@ -90,13 +91,19 @@ export default async function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <main className="mx-auto w-full max-w-[640px] px-5 pt-12 sm:pt-16">
-        <Header />
-        <Hero />
+      <main className="relative mx-auto min-h-screen w-full max-w-[640px] px-6 pt-10 font-mono sm:px-8 sm:pt-14">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 hidden border-l border-dashed border-border sm:block" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 hidden border-r border-dashed border-border sm:block" />
+        <Reveal>
+          <Header />
+        </Reveal>
+        <Reveal delay={0.08}>
+          <Hero />
+        </Reveal>
 
-        <div className="mt-12">
+        <Reveal delay={0.16} className="mt-12">
           <Stats contributions={calendar?.total ?? null} />
-        </div>
+        </Reveal>
 
         <Section id="building" label="Building now">
           <BuildingCards />

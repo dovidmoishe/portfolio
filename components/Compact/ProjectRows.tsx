@@ -10,24 +10,24 @@ export default function ProjectRows({ projects }: { projects: Project[] }) {
   const [open, setOpen] = useState<string | null>(null);
 
   return (
-    <ul className="-mx-2 flex flex-col">
+    <ul className="flex flex-col">
       {projects.map((project) => {
         const expanded = open === project.slug;
         const panelId = `project-${project.slug}`;
         return (
-          <li key={project.slug}>
+          <li key={project.slug} className="border-b border-dashed border-border last:border-b-0">
             <button
               type="button"
               aria-expanded={expanded}
               aria-controls={panelId}
               onClick={() => setOpen(expanded ? null : project.slug)}
-              className="group flex w-full items-center gap-3 rounded-[10px] px-2 py-2.5 text-left transition-colors hover:bg-foreground/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="group flex w-full items-center gap-3 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              {project.logoSrc && <Logo src={project.logoSrc} size={26} scale={project.logoScale} className="rounded-[7px]" />}
-              <span className="min-w-0 flex-1 truncate text-[15px]">
+              {project.logoSrc && <Logo src={project.logoSrc} size={22} scale={project.logoScale} className="rounded-[6px]" />}
+              <span className="min-w-0 flex-1 truncate text-[13px]">
                 <span className="text-foreground">{project.name}</span>
                 <span className="mx-2 text-foreground/25">·</span>
-                <span className="text-foreground/55">{project.shortDescription ?? project.description}</span>
+                <span className="text-foreground/45 transition-colors group-hover:text-foreground/70">{project.shortDescription ?? project.description}</span>
               </span>
               <svg
                 aria-hidden="true"
@@ -47,8 +47,8 @@ export default function ProjectRows({ projects }: { projects: Project[] }) {
                   transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="pb-4 pl-[49px] pr-2 pt-1">
-                    <p className="text-[14px] leading-6 text-foreground/65">{project.fullDescription}</p>
+                  <div className="pb-4 pl-[34px] pt-0">
+                    <p className="text-[12px] leading-6 text-foreground/60">{project.fullDescription}</p>
                     <p className="mt-3 font-mono text-[11px] text-foreground/45">
                       {project.year} · {project.technologies.map((technology) => technology.name).join(" · ")}
                     </p>

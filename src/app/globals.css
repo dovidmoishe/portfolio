@@ -27,12 +27,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f2f2f2;
-  --foreground: #111111;
-  --surface: #ffffff;
-  --surface-muted: #e8e8e8;
-  --border: rgba(17, 17, 17, 0.1);
-  --ring: #111111;
+  --background: #f4f1ea;
+  --foreground: #1c1a16;
+  --surface: #faf8f3;
+  --surface-muted: #ebe6db;
+  --border: rgba(60, 45, 20, 0.14);
+  --ring: #1c1a16;
 }
 
 @theme inline {
@@ -49,12 +49,12 @@
 }
 
 .dark {
-  --background: #0b0b0c;
-  --foreground: #ededed;
-  --surface: #151517;
-  --surface-muted: #202024;
-  --border: rgba(255, 255, 255, 0.12);
-  --ring: #ededed;
+  --background: #13120f;
+  --foreground: #ebe6dc;
+  --surface: #1b1a16;
+  --surface-muted: #24221d;
+  --border: rgba(235, 225, 205, 0.13);
+  --ring: #ebe6dc;
 }
 
 html {

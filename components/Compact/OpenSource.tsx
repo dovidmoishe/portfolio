@@ -13,7 +13,7 @@ const levelClass = [
 export function ContributionGraph({ calendar }: { calendar: ContributionCalendar }) {
   const weeks = calendar.weeks.slice(-53);
   return (
-    <figure className="rounded-[14px] border border-border bg-surface p-4">
+    <figure className="py-3">
       <div className="overflow-x-auto [scrollbar-width:none]">
         <div className="ml-auto flex w-max gap-[3px]" role="img" aria-label={`${calendar.total.toLocaleString("en-US")} GitHub contributions in the last year`}>
           {weeks.map((week, weekIndex) => (
@@ -52,12 +52,12 @@ export function OpenSourceRepos() {
   const shown = pullRequests.slice(0, 4);
   const hidden = pullRequests.length - shown.length;
   return (
-    <ul className="-mx-2 flex flex-col">
+    <ul className="flex flex-col">
       {shown.map((pr) => (
-        <li key={`${pr.repo}-${pr.number}`}>
-          <a href={pr.url} target="_blank" rel="noreferrer" className="group flex items-center gap-3 rounded-[10px] px-2 py-2.5 transition-colors hover:bg-foreground/[0.04]">
-            <Image src={pr.logo} alt={pr.repo} width={44} height={44} className="h-[22px] w-[22px] shrink-0 rounded-[6px]" />
-            <span className="min-w-0 flex-1 truncate text-[14px] text-foreground/75 group-hover:text-foreground">{pr.title}</span>
+        <li key={`${pr.repo}-${pr.number}`} className="border-b border-dashed border-border">
+          <a href={pr.url} target="_blank" rel="noreferrer" className="group flex items-center gap-3 py-3">
+            <Image src={pr.logo} alt={pr.repo} width={44} height={44} className="h-[20px] w-[20px] shrink-0 rounded-[5px]" />
+            <span className="min-w-0 flex-1 truncate text-[12px] text-foreground/70 transition-colors group-hover:text-foreground">{pr.title}</span>
             <span
               className={`shrink-0 font-mono text-[11px] ${pr.state === "merged" ? "text-violet-600 dark:text-violet-400" : "text-foreground/35"}`}
             >
@@ -72,7 +72,7 @@ export function OpenSourceRepos() {
             href="https://github.com/search?q=is%3Apr+author%3Adovidmoishe+org%3ACapSoftware+org%3Asolana-foundation&type=pullrequests&s=created&o=desc"
             target="_blank"
             rel="noreferrer"
-            className="block px-2 pt-2 text-[13px] text-foreground/40 transition-colors hover:text-foreground"
+            className="block pt-3 text-[12px] text-foreground/40 transition-colors hover:text-foreground"
           >
             +{hidden} more ↗
           </a>
@@ -84,21 +84,21 @@ export function OpenSourceRepos() {
 
 export function ExperimentGrid() {
   return (
-    <ul className="-mx-2 grid grid-cols-1 sm:grid-cols-2 sm:gap-x-4">
+    <ul className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-6">
       {experiments.map((experiment) => (
-        <li key={experiment.name}>
+        <li key={experiment.name} className="border-b border-dashed border-border">
           <a
             href={experiment.href}
             target="_blank"
             rel="noreferrer"
-            className="group flex flex-col rounded-[10px] px-2 py-2.5 transition-colors hover:bg-foreground/[0.04]"
+            className="group flex flex-col py-3"
           >
-            <span className="flex items-center gap-2 text-[14px] text-foreground">
+            <span className="flex items-center gap-2 text-[13px] text-foreground">
               <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: languageColors[experiment.language] }} aria-hidden="true" />
               {experiment.name}
               {experiment.stars ? <span className="font-mono text-[11px] text-foreground/40">★ {experiment.stars}</span> : null}
             </span>
-            <span className="mt-0.5 truncate pl-4 text-[13px] text-foreground/45">{experiment.description}</span>
+            <span className="mt-0.5 truncate pl-4 text-[12px] text-foreground/45 transition-colors group-hover:text-foreground/70">{experiment.description}</span>
           </a>
         </li>
       ))}

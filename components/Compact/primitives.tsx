@@ -1,15 +1,17 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import Reveal from "./Reveal";
 
 export function Section({ id, label, aside, children }: { id?: string; label: string; aside?: ReactNode; children: ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-8 pt-10">
-      <Dots />
-      <div className="mb-6 mt-10 flex items-baseline justify-between gap-4">
-        <h2 className="font-mono text-[12px] uppercase tracking-[0.12em] text-foreground/45">{label}</h2>
-        {aside}
-      </div>
-      {children}
+    <section id={id} className="scroll-mt-8 pt-14">
+      <Reveal>
+        <div className="mb-3 flex items-baseline justify-between gap-4 border-b border-dashed border-border pb-2.5">
+          <h2 className="text-[11px] uppercase tracking-[0.14em] text-foreground/45">{label}</h2>
+          {aside}
+        </div>
+        {children}
+      </Reveal>
     </section>
   );
 }
@@ -50,7 +52,7 @@ export function InlineLink({ href, logo, children, scale }: { href: string; logo
 
 export function MonoAside({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a href={href} className="text-[12px] text-foreground/45 transition-colors hover:text-foreground">
+    <a href={href} className="text-[11px] text-foreground/45 transition-colors hover:text-foreground">
       {children} ↗
     </a>
   );
