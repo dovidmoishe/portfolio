@@ -9,10 +9,10 @@ export default function Reveal({ children, delay = 0, className }: { children: R
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, filter: "blur(8px)", y: 8 }}
+      initial={{ opacity: 0, filter: "blur(4px)", y: 6 }}
       whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -60px 0px" }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, margin: "0px 0px -40px 0px" }}
+      transition={{ duration: 0.4, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>

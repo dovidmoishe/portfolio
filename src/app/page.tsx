@@ -96,11 +96,11 @@ export default async function Home() {
         <Reveal>
           <Header />
         </Reveal>
-        <Reveal delay={0.08}>
+        <Reveal delay={0.04}>
           <Hero />
         </Reveal>
 
-        <Reveal delay={0.16} className="mt-12">
+        <Reveal delay={0.08} className="mt-12">
           <Stats contributions={calendar?.total ?? null} />
         </Reveal>
 

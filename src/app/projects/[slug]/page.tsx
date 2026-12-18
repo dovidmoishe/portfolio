@@ -116,7 +116,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <Header />
         </Reveal>
 
-        <Reveal delay={0.08} className="mt-14 sm:mt-20">
+        <Reveal delay={0.04} className="mt-14 sm:mt-20">
           <Link href="/" className="text-[12px] text-foreground/45 transition-colors hover:text-foreground">
             ← Home
           </Link>
@@ -138,7 +138,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </div>
         </Reveal>
 
-        <Reveal delay={0.16} className="mt-12">
+        <Reveal delay={0.08} className="mt-12">
           <div className="overflow-hidden rounded-[12px] border border-border bg-surface p-1.5">
             <Image
               src={project.previewImage}

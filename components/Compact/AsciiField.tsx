@@ -99,8 +99,8 @@ export default function AsciiField() {
 
     const step = () => {
       for (const p of particles) {
-        p.vx += (p.hx - p.x) * 0.06;
-        p.vy += (p.hy - p.y) * 0.06;
+        p.vx += (p.hx - p.x) * 0.1;
+        p.vy += (p.hy - p.y) * 0.1;
         if (pointer.on) {
           const dx = (p.x - pointer.x) * 0.5;
           const dy = p.y - pointer.y;

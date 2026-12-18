@@ -54,7 +54,7 @@ function Glow() {
 
 function AppIcon({ src, size }: { src: string; size: string }) {
   return (
-    <div className={`absolute left-1/2 top-[12%] z-10 -translate-x-1/2 transition-transform duration-500 ${ease} group-hover:-translate-y-1.5 group-hover:scale-95`}>
+    <div className={`absolute left-1/2 top-[12%] z-10 -translate-x-1/2 transition-transform duration-300 ${ease} group-hover:-translate-y-1.5 group-hover:scale-95`}>
       <div className="rounded-[18px] bg-gradient-to-b from-white/70 to-white/10 p-[3px] shadow-[0_12px_30px_-6px_var(--tint)] dark:from-white/25 dark:to-white/5">
         <Image src={src} alt="" width={128} height={128} className={`${size} rounded-[15px] object-cover`} />
       </div>
@@ -92,7 +92,7 @@ export default function BuildingCards() {
         <Link href={`/projects/${oren.slug}`} aria-label={`${oren.name} case study`} className={`${frame} aspect-[16/10]`}>
           <Glow />
           <AppIcon src={oren.logo} size="h-14 w-14 sm:h-16 sm:w-16" />
-          <div className={`absolute inset-x-[8%] bottom-0 translate-y-[46%] overflow-hidden rounded-t-[10px] border border-border shadow-[0_20px_50px_-20px_rgba(0,0,0,0.4)] transition-transform duration-700 ${ease} group-hover:translate-y-[32%]`}>
+          <div className={`absolute inset-x-[8%] bottom-0 translate-y-[46%] overflow-hidden rounded-t-[10px] border border-border shadow-[0_20px_50px_-20px_rgba(0,0,0,0.4)] transition-transform duration-[450ms] ${ease} group-hover:translate-y-[32%]`}>
             <Image src="/projects/oren-interface.webp" alt="" width={1440} height={850} sizes="(min-width: 640px) 560px, 90vw" className="h-auto w-full" priority />
           </div>
         </Link>
@@ -105,7 +105,7 @@ export default function BuildingCards() {
             <Link href={`/projects/${card.slug}`} aria-label={`${card.name} case study`} className={`${frame} aspect-[4/3] sm:aspect-[5/6]`}>
               <Glow />
               <AppIcon src={card.logo} size="h-12 w-12" />
-              <div className={`absolute inset-x-0 bottom-0 flex translate-y-[50%] justify-center transition-transform duration-700 ${ease} group-hover:translate-y-[38%]`}>
+              <div className={`absolute inset-x-0 bottom-0 flex translate-y-[50%] justify-center transition-transform duration-[450ms] ${ease} group-hover:translate-y-[38%]`}>
                 <PhoneFrame src={card.screen} alt="" sizes="170px" className="w-[150px] sm:w-[160px]" />
               </div>
             </Link>

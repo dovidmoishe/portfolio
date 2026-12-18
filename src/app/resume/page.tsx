@@ -60,7 +60,7 @@ export default function ResumePage() {
         <Header />
       </Reveal>
 
-      <Reveal delay={0.08} className="mt-14 sm:mt-20">
+      <Reveal delay={0.04} className="mt-14 sm:mt-20">
         <Link href="/" className="text-[12px] text-foreground/45 transition-colors hover:text-foreground">
           ← Home
         </Link>
