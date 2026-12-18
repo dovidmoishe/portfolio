@@ -45,6 +45,29 @@ export function ContributionGraph({ calendar }: { calendar: ContributionCalendar
   );
 }
 
+export function OwnTools() {
+  return (
+    <a
+      href="https://github.com/dovidmoishe/dapp-store-publish"
+      target="_blank"
+      rel="noreferrer"
+      className="group block rounded-[10px] border border-dashed border-border p-4 transition-colors hover:border-foreground/30"
+    >
+      <span className="flex items-center justify-between gap-3">
+        <span className="flex items-center gap-2 text-[13px] text-foreground">
+          <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: languageColors.TypeScript }} aria-hidden="true" />
+          dapp-store-publish
+          <span className="rounded-full bg-foreground/[0.06] px-2 py-0.5 text-[10px] text-foreground/55">GitHub Action</span>
+        </span>
+        <span className="text-[12px] text-foreground/30 transition-colors group-hover:text-foreground">↗</span>
+      </span>
+      <span className="mt-1.5 block pl-4 text-[12px] leading-5 text-foreground/50">
+        Builds, signs and submits Android updates to the Solana dApp Store on every GitHub release.
+      </span>
+    </a>
+  );
+}
+
 export function OpenSourceRepos() {
   const pullRequests = openSource
     .flatMap((repo) => repo.pullRequests.map((pr) => ({ ...pr, repo: repo.name, logo: repo.logo })))

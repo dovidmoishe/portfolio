@@ -5,7 +5,7 @@ import Footer from "../../components/Compact/Footer";
 import Reveal from "../../components/Compact/Reveal";
 import { Stack, Stats, WorkRows } from "../../components/Compact/Lists";
 import Hero from "../../components/Compact/Hero";
-import { ContributionGraph, ExperimentGrid, OpenSourceRepos } from "../../components/Compact/OpenSource";
+import { ContributionGraph, ExperimentGrid, OpenSourceRepos, OwnTools } from "../../components/Compact/OpenSource";
 import { getContributionCalendar } from "@/features/opensource/contributions";
 import { MonoAside, Section } from "../../components/Compact/primitives";
 import { getWorkViewModel } from "@/features/work/store";
@@ -120,6 +120,7 @@ export default async function Home() {
         <Section label="Open source" aside={<MonoAside href="https://github.com/dovidmoishe">GitHub</MonoAside>}>
           <div className="flex flex-col gap-5">
             {calendar && <ContributionGraph calendar={calendar} />}
+            <OwnTools />
             <OpenSourceRepos />
           </div>
         </Section>
