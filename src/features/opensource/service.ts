@@ -43,6 +43,7 @@ export const openSource: OpenSourceRepo[] = [
 ];
 
 export const experiments: Experiment[] = [
+  { name: "dapp-store-publish", description: "CI action that ships Solana dApp Store apps.", language: "TypeScript", href: "https://github.com/dovidmoishe/dapp-store-publish" },
   { name: "video-mcp", description: "Lets coding agents watch video.", language: "Rust", href: "https://github.com/dovidmoishe/video-mcp" },
   { name: "Hiosis", description: "Esports brackets with prediction markets.", language: "TypeScript", href: "https://github.com/dovidmoishe/hiosis" },
   { name: "Ember Rift", description: "3D arena fighter in Bevy and WASM.", language: "Rust", href: "https://github.com/dovidmoishe/immortalz-arena" },
