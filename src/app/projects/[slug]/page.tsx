@@ -2,8 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import HugeiconsIcon from "@/components/HugeiconsIcon";
-import { ArrowLeft01Icon, ArrowRight01Icon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 import {
   getAdjacentProjects,
   getProjectBySlug,
@@ -16,8 +14,17 @@ import {
   profile,
   siteUrl,
 } from "@/lib/seo";
-import TechnologyBadge from "../../../../components/Home/Projects/TechnologyBadge";
-// ThemeToggle remains available for a future manual theme control.
+import Header from "../../../../components/Compact/Header";
+import Footer from "../../../../components/Compact/Footer";
+import PageShell from "../../../../components/Compact/PageShell";
+import Reveal from "../../../../components/Compact/Reveal";
+import PhoneFrame from "../../../../components/Home/PhoneFrame";
+import { Logo, Section } from "../../../../components/Compact/primitives";
+
+const phoneTours: Record<string, string[]> = {
+  raz: ["/projects/raz-tour/agents.webp", "/projects/raz-tour/claude.webp", "/projects/raz-tour/diff.webp"],
+  logos: ["/projects/logos-tour/check-in.webp", "/projects/logos-tour/scripture.webp", "/projects/logos-tour/weekly-report.webp"],
+};
 
 interface ProjectPageProps {
   params: Promise<{
@@ -105,127 +112,129 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     ),
   };
 
+  const tour = phoneTours[project.slug];
+  const meta = [
+    { label: "Year", value: project.year },
+    { label: "Type", value: project.type },
+    { label: "Client", value: project.client },
+  ];
+
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="mx-auto min-h-screen w-full max-w-6xl border-x border-border px-6 pb-20 pt-24 md:px-10 md:pb-24 md:pt-28 lg:px-14">
-        <div className="flex items-center justify-between gap-4">
-          <Link
-            href="/#projects"
-            className="inline-flex min-h-11 items-center gap-3 rounded-full bg-foreground/[0.06] px-5 text-sm font-medium text-foreground transition-colors duration-200 hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            <HugeiconsIcon icon={ArrowLeft01Icon} size={14} aria-hidden="true" />
-            Projects
+      <PageShell>
+        <Reveal>
+          <Header />
+        </Reveal>
+
+        <Reveal delay={0.08} className="mt-14 sm:mt-20">
+          <Link href="/" className="text-[12px] text-foreground/45 transition-colors hover:text-foreground">
+            ← Home
           </Link>
-          {/* Theme toggle intentionally disabled; the site defaults to light mode. */}
-        </div>
-
-        <header className="mt-10 max-w-5xl md:mt-12">
-          <h1 className="text-5xl font-bold leading-tight tracking-normal text-foreground md:text-6xl lg:text-7xl">
-            {project.name}
-          </h1>
-          <p className="mt-6 max-w-4xl text-xl leading-8 text-foreground/65 md:text-2xl md:leading-9">
-            {project.description}
-          </p>
-        </header>
-
-        <section className="mt-12 rounded-[28px] border border-border bg-surface/70 p-6 md:mt-14 md:p-10 lg:p-12">
-          <div>
-            <h2 className="text-xl font-bold leading-7 text-foreground md:text-2xl">
-              Description
-            </h2>
-            <p className="mt-4 max-w-4xl text-lg leading-8 text-foreground/65 md:text-xl md:leading-9">
-              {project.fullDescription}
-            </p>
+          <div className="mt-6 flex items-center gap-4">
+            {project.logoSrc && <Logo src={project.logoSrc} size={44} scale={project.logoScale} className="rounded-[11px]" />}
+            <h1 className="font-serif text-[44px] leading-none tracking-[-0.01em] text-foreground sm:text-[52px]">{project.name}</h1>
           </div>
+          <p className="mt-5 max-w-[480px] text-[13px] leading-[1.75] text-foreground/60">{project.description}</p>
+          <div className="mt-7 flex flex-wrap items-center gap-2.5">
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-9 items-center gap-2 rounded-full bg-foreground px-4 text-[12px] text-background transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              Visit {project.link.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </Reveal>
 
-          <div className="my-8 h-px w-full bg-border md:my-10" />
-
-          <div>
-            <h2 className="text-xl font-bold leading-7 text-foreground md:text-2xl">
-              Technologies
-            </h2>
-            <div className="mt-4 flex flex-wrap gap-3">
-              {project.technologies.map((technology) => (
-                <TechnologyBadge key={technology.name} technology={technology} />
+        <Reveal delay={0.16} className="mt-12">
+          {tour ? (
+            <div className="flex h-[300px] items-start justify-center gap-3 overflow-hidden rounded-[12px] border border-border bg-surface px-4 pt-8 sm:h-[380px] sm:gap-5 sm:px-8">
+              {tour.map((src, index) => (
+                <PhoneFrame
+                  key={src}
+                  src={src}
+                  alt={`${project.name} screen ${index + 1}`}
+                  sizes="180px"
+                  priority={index === 1}
+                  className={`w-[30%] max-w-[170px] ${index === 1 ? "" : "mt-10"}`}
+                />
               ))}
             </div>
-          </div>
+          ) : (
+            <div className="overflow-hidden rounded-[12px] border border-border bg-surface p-1.5">
+              <Image
+                src={project.previewImage}
+                alt={`${project.name} preview`}
+                width={1920}
+                height={1080}
+                sizes="(min-width: 640px) 580px, 92vw"
+                className={`aspect-[16/10] w-full rounded-[8px] ${
+                  project.previewFit === "contain" ? "bg-surface-muted object-contain" : "object-cover"
+                }`}
+                priority
+              />
+            </div>
+          )}
+        </Reveal>
 
-          <div className="my-8 h-px w-full bg-border md:my-10" />
+        <Section label="Overview">
+          <p className="text-[13px] leading-[1.85] text-foreground/70">{project.fullDescription}</p>
+        </Section>
 
-          <dl className="grid gap-8 sm:grid-cols-3">
-            <div>
-              <dt className="text-xl font-bold leading-7 text-foreground">Date</dt>
-              <dd className="mt-4 text-lg leading-7 text-foreground/65">
-                {project.year}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xl font-bold leading-7 text-foreground">Type</dt>
-              <dd className="mt-4 text-lg leading-7 text-foreground/65">
-                {project.type}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xl font-bold leading-7 text-foreground">Client</dt>
-              <dd className="mt-4 text-lg leading-7 text-foreground/65">
-                {project.client}
-              </dd>
-            </div>
+        <Section label="Details">
+          <dl className="flex flex-col">
+            {meta.map((item) => (
+              <div key={item.label} className="flex gap-6 border-b border-dashed border-border py-3 last:border-b-0">
+                <dt className="w-20 shrink-0 text-[11px] uppercase tracking-[0.1em] text-foreground/40">{item.label}</dt>
+                <dd className="text-[12px] text-foreground/75">{item.value}</dd>
+              </div>
+            ))}
           </dl>
-        </section>
+        </Section>
 
-        <div className="mt-12 flex flex-col gap-5 md:mt-14 md:flex-row md:items-center md:justify-between">
-          <Link
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-14 w-fit items-center gap-3 rounded-[20px] bg-foreground px-7 text-lg font-medium text-background transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            Visit Project
-            <HugeiconsIcon icon={ArrowUpRight01Icon} size={18} aria-hidden="true" />
-          </Link>
+        <Section label="Stack">
+          <ul className="flex flex-wrap gap-2">
+            {project.technologies.map((technology) => (
+              <li key={technology.name} className="rounded-full border border-dashed border-border px-3 py-1 text-[11px] text-foreground/65">
+                {technology.name}
+              </li>
+            ))}
+          </ul>
+        </Section>
 
-          <nav
-            aria-label="Project navigation"
-            className="flex flex-wrap items-center gap-4"
-          >
-            <Link
-              href={`/projects/${previousProject.slug}`}
-              className="inline-flex min-h-14 items-center gap-4 rounded-[20px] bg-foreground/[0.06] px-7 text-lg font-medium text-foreground transition-colors duration-200 hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              <HugeiconsIcon icon={ArrowLeft01Icon} size={17} aria-hidden="true" />
-              Previous
-            </Link>
-            <Link
-              href={`/projects/${nextProject.slug}`}
-              className="inline-flex min-h-14 items-center gap-4 rounded-[20px] bg-foreground/[0.06] px-7 text-lg font-medium text-foreground transition-colors duration-200 hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              Next
-              <HugeiconsIcon icon={ArrowRight01Icon} size={17} aria-hidden="true" />
-            </Link>
+        <Section label="More work">
+          <nav aria-label="Project navigation" className="flex flex-col">
+            {[
+              { project: previousProject, label: "Previous" },
+              { project: nextProject, label: "Next" },
+            ].map((item) => (
+              <Link
+                key={item.label}
+                href={`/projects/${item.project.slug}`}
+                className="group flex items-center gap-3 border-b border-dashed border-border py-3 last:border-b-0"
+              >
+                {item.project.logoSrc && <Logo src={item.project.logoSrc} size={22} scale={item.project.logoScale} className="rounded-[6px]" />}
+                <span className="min-w-0 flex-1 truncate text-[13px]">
+                  <span className="text-foreground">{item.project.name}</span>
+                  <span className="mx-2 text-foreground/25">·</span>
+                  <span className="text-foreground/45 transition-colors group-hover:text-foreground/70">{item.project.shortDescription ?? item.project.description}</span>
+                </span>
+                <span className="shrink-0 text-[11px] text-foreground/40 transition-colors group-hover:text-foreground">
+                  {item.label === "Previous" ? "← prev" : "next →"}
+                </span>
+              </Link>
+            ))}
           </nav>
-        </div>
+        </Section>
 
-        <section className="mt-14 overflow-hidden rounded-[28px] border border-border bg-surface/70 p-3 md:mt-16 md:p-4">
-          <Image
-            src={project.previewImage}
-            alt={`${project.name} preview`}
-            width={1920}
-            height={1080}
-            className={`aspect-[16/9] w-full rounded-[20px] ${
-              project.previewFit === "contain"
-                ? "bg-[#0d1117] object-contain"
-                : "object-cover"
-            }`}
-            priority
-          />
-        </section>
-      </div>
-    </main>
+        <Footer />
+      </PageShell>
+    </>
   );
 }

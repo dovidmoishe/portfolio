@@ -3,6 +3,7 @@ import BuildingCards from "../../components/Compact/BuildingCards";
 import ProjectRows from "../../components/Compact/ProjectRows";
 import Footer from "../../components/Compact/Footer";
 import Reveal from "../../components/Compact/Reveal";
+import PageShell from "../../components/Compact/PageShell";
 import { Stack, Stats, WorkRows } from "../../components/Compact/Lists";
 import Hero from "../../components/Compact/Hero";
 import { ContributionGraph, ExperimentGrid, OpenSourceRepos, OwnTools } from "../../components/Compact/OpenSource";
@@ -91,9 +92,7 @@ export default async function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <main className="relative mx-auto min-h-screen w-full max-w-[640px] px-6 pt-10 font-mono sm:px-8 sm:pt-14">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 hidden border-l border-dashed border-border sm:block" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 hidden border-r border-dashed border-border sm:block" />
+      <PageShell>
         <Reveal>
           <Header />
         </Reveal>
@@ -134,7 +133,7 @@ export default async function Home() {
         </Section>
 
         <Footer />
-      </main>
+      </PageShell>
     </>
   );
 }
