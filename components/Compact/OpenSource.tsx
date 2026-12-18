@@ -70,16 +70,33 @@ export function OwnTools() {
 
 export function OpenSourceRepos() {
   const pullRequests = openSource
-    .flatMap((repo) => repo.pullRequests.map((pr) => ({ ...pr, repo: repo.name, logo: repo.logo })))
+    .flatMap((repo) =>
+      repo.pullRequests.map((pr) => ({ ...pr, repo: repo.name, logo: repo.logo, slug: repo.repoUrl.replace("https://github.com/", "") }))
+    )
     .sort((a, b) => (a.state === b.state ? 0 : a.state === "merged" ? -1 : 1));
   const shown = pullRequests.slice(0, 4);
   const hidden = pullRequests.length - shown.length;
   return (
     <ul className="flex flex-col">
       {shown.map((pr) => (
-        <li key={`${pr.repo}-${pr.number}`} className="border-b border-dashed border-border">
+        <li key={`${pr.repo}-${pr.number}`} className="relative border-b border-dashed border-border">
           <a href={pr.url} target="_blank" rel="noreferrer" className="group flex items-center gap-3 py-3">
             <Image src={pr.logo} alt={pr.repo} width={44} height={44} className="h-[20px] w-[20px] shrink-0 rounded-[5px]" />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-[calc(100%-4px)] left-0 z-20 hidden w-[300px] translate-y-1 rounded-[12px] border border-border bg-surface p-3 opacity-0 shadow-[0_16px_40px_-16px_rgba(40,30,10,0.35)] transition-[opacity,transform] duration-200 group-hover:translate-y-0 group-hover:opacity-100 sm:block"
+            >
+              <span className="flex items-center gap-2.5">
+                <Image src={pr.logo} alt="" width={64} height={64} className="h-8 w-8 rounded-[8px]" />
+                <span className="min-w-0">
+                  <span className="block truncate text-[12px] text-foreground">{pr.slug}</span>
+                  <span className="block text-[11px] text-foreground/45">
+                    #{pr.number} · {pr.state === "merged" ? "merged" : "open, in review"}
+                  </span>
+                </span>
+              </span>
+              <span className="mt-2.5 block text-[12px] leading-5 text-foreground/70">{pr.title}</span>
+            </span>
             <span className="min-w-0 flex-1 truncate text-[12px] text-foreground/70 transition-colors group-hover:text-foreground">{pr.title}</span>
             <span
               className={`shrink-0 font-mono text-[11px] ${pr.state === "merged" ? "text-violet-600 dark:text-violet-400" : "text-foreground/35"}`}

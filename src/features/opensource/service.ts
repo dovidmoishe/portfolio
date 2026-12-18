@@ -43,13 +43,13 @@ export const openSource: OpenSourceRepo[] = [
 ];
 
 export const experiments: Experiment[] = [
-  { name: "dapp-store-publish", description: "CI action that ships Solana dApp Store apps.", language: "TypeScript", href: "https://github.com/dovidmoishe/dapp-store-publish" },
+  { name: "dapp-store-publish", description: "Ships to the Solana dApp Store.", language: "TypeScript", href: "https://github.com/dovidmoishe/dapp-store-publish" },
   { name: "video-mcp", description: "Lets coding agents watch video.", language: "Rust", href: "https://github.com/dovidmoishe/video-mcp" },
-  { name: "Hiosis", description: "Esports brackets with prediction markets.", language: "TypeScript", href: "https://github.com/dovidmoishe/hiosis" },
+  { name: "Hiosis", description: "Esports with prediction markets.", language: "TypeScript", href: "https://github.com/dovidmoishe/hiosis" },
   { name: "Ember Rift", description: "3D arena fighter in Bevy and WASM.", language: "Rust", href: "https://github.com/dovidmoishe/immortalz-arena" },
   { name: "Agentic Wallet", description: "AI Solana wallet with spend caps.", language: "TypeScript", href: "https://github.com/dovidmoishe/agentic_wallet", stars: 26 },
   { name: "Pocket Codex", description: "Self-hosted desk for the Codex CLI.", language: "Rust", href: "https://github.com/dovidmoishe/pocket-codex" },
-  { name: "Solana State", description: "Live Solana network health dashboard.", language: "Python", href: "https://solana.itsdavetech.me/" },
+  { name: "Solana State", description: "Live Solana network dashboard.", language: "Python", href: "https://solana.itsdavetech.me/" },
 ];
 
 export const languageColors: Record<Experiment["language"], string> = {
