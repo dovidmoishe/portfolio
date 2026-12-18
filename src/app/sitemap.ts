@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     sitemapEntry("/", 1, "weekly"),
+    sitemapEntry("/resume", 0.7, "monthly"),
     ...projects.map((project) =>
       sitemapEntry(`/projects/${project.slug}`, 0.8, "monthly")
     ),
