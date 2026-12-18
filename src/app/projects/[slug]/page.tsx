@@ -58,20 +58,11 @@ export async function generateMetadata({
       siteName: "David Baiye Portfolio",
       title: `${project.name} Case Study | David Baiye`,
       description: project.fullDescription,
-      images: [
-        {
-          url: absoluteUrl(project.previewImage),
-          width: 1200,
-          height: 630,
-          alt: `${project.name} project preview by David Baiye.`,
-        },
-      ],
     },
     twitter: {
       card: "summary_large_image",
       title: `${project.name} Case Study | David Baiye`,
       description: project.description,
-      images: [absoluteUrl(project.previewImage)],
     },
   };
 }

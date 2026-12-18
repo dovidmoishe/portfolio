@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { absoluteUrl, coreKeywords, expertise, profile, siteUrl } from "@/lib/seo";
+import { coreKeywords, expertise, profile, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -31,21 +31,12 @@ export const metadata: Metadata = {
       "Portfolio of David Baiye, a product-focused engineer building web, mobile, AI, fintech, and Web3 systems for startups and growing teams.",
     firstName: "David",
     lastName: "Baiye",
-    images: [
-      {
-        url: absoluteUrl(profile.image),
-        width: 1200,
-        height: 630,
-        alt: "David Baiye, fullstack software engineer.",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "David Baiye | Fullstack, React Native, Solana & AI Product Engineer",
     description:
       "Fullstack and mobile engineer for React Native, Next.js, AI, fintech, Solana, and startup product builds.",
-    images: [absoluteUrl(profile.image)],
   },
   robots: {
     index: true,
