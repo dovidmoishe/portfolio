@@ -15,7 +15,7 @@ export function createWorkViewModel(): WorkViewModel {
       },
       {
         id: "nectarfi",
-        role: "Frontend / Mobile Engineer",
+        role: "Lead Mobile / Frontend Engineer",
         company: "NectarFi",
         link: "https://nectarfi.finance",
         logoSrc: "/nectarfi.png",

@@ -20,6 +20,10 @@ export interface Project {
   logoMark?: string;
   logoScale?: number;
   collection?: "selected" | "experiment";
+  role?: string;
+  numbers?: { value: string; label: string }[];
+  highlights?: { title: string; body: string }[];
+  screens?: string[];
 }
 
 export interface ProjectsViewModel {

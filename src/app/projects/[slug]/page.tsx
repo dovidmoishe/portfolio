@@ -21,11 +21,6 @@ import Reveal from "../../../../components/Compact/Reveal";
 import PhoneFrame from "../../../../components/Home/PhoneFrame";
 import { Logo, Section } from "../../../../components/Compact/primitives";
 
-const phoneTours: Record<string, string[]> = {
-  raz: ["/projects/raz-tour/agents.webp", "/projects/raz-tour/claude.webp", "/projects/raz-tour/diff.webp"],
-  logos: ["/projects/logos-tour/check-in.webp", "/projects/logos-tour/scripture.webp", "/projects/logos-tour/weekly-report.webp"],
-};
-
 interface ProjectPageProps {
   params: Promise<{
     slug: string;
@@ -112,8 +107,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     ),
   };
 
-  const tour = phoneTours[project.slug];
   const meta = [
+    ...(project.role ? [{ label: "Role", value: project.role }] : []),
     { label: "Year", value: project.year },
     { label: "Type", value: project.type },
     { label: "Client", value: project.client },
@@ -153,39 +148,67 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </Reveal>
 
         <Reveal delay={0.16} className="mt-12">
-          {tour ? (
-            <div className="flex h-[300px] items-start justify-center gap-3 overflow-hidden rounded-[12px] border border-border bg-surface px-4 pt-8 sm:h-[380px] sm:gap-5 sm:px-8">
-              {tour.map((src, index) => (
-                <PhoneFrame
-                  key={src}
-                  src={src}
-                  alt={`${project.name} screen ${index + 1}`}
-                  sizes="180px"
-                  priority={index === 1}
-                  className={`w-[30%] max-w-[170px] ${index === 1 ? "" : "mt-10"}`}
-                />
+          <div className="overflow-hidden rounded-[12px] border border-border bg-surface p-1.5">
+            <Image
+              src={project.previewImage}
+              alt={`${project.name} preview`}
+              width={1920}
+              height={1080}
+              sizes="(min-width: 640px) 580px, 92vw"
+              className={`aspect-[16/10] w-full rounded-[8px] ${
+                project.previewFit === "contain" ? "bg-surface-muted object-contain" : "object-cover object-top"
+              }`}
+              priority
+            />
+          </div>
+          {project.numbers && (
+            <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
+              {project.numbers.map((item) => (
+                <div key={item.label}>
+                  <dt className="sr-only">{item.label}</dt>
+                  <dd className="text-[22px] leading-none tracking-tight text-foreground tabular-nums">{item.value}</dd>
+                  <dd className="mt-1.5 text-[11px] text-foreground/45">{item.label}</dd>
+                </div>
               ))}
-            </div>
-          ) : (
-            <div className="overflow-hidden rounded-[12px] border border-border bg-surface p-1.5">
-              <Image
-                src={project.previewImage}
-                alt={`${project.name} preview`}
-                width={1920}
-                height={1080}
-                sizes="(min-width: 640px) 580px, 92vw"
-                className={`aspect-[16/10] w-full rounded-[8px] ${
-                  project.previewFit === "contain" ? "bg-surface-muted object-contain" : "object-cover"
-                }`}
-                priority
-              />
-            </div>
+            </dl>
           )}
         </Reveal>
 
         <Section label="Overview">
           <p className="text-[13px] leading-[1.85] text-foreground/70">{project.fullDescription}</p>
         </Section>
+
+        {project.highlights && (
+          <Section label="What I built">
+            <ol className="flex flex-col">
+              {project.highlights.map((item, index) => (
+                <li key={item.title} className="flex gap-4 border-b border-dashed border-border py-4 last:border-b-0">
+                  <span className="w-5 shrink-0 pt-px text-[11px] text-foreground/35 tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3 className="text-[13px] text-foreground">{item.title}</h3>
+                    <p className="mt-1 text-[12px] leading-[1.8] text-foreground/55">{item.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Section>
+        )}
+
+        {project.screens && (
+          <Section label="Screens">
+            <div className="flex h-[300px] items-start justify-center gap-3 overflow-hidden rounded-[12px] border border-border bg-surface px-4 pt-8 sm:h-[380px] sm:gap-5 sm:px-8">
+              {project.screens.map((src, index) => (
+                <PhoneFrame
+                  key={src}
+                  src={src}
+                  alt={`${project.name} screen ${index + 1}`}
+                  sizes="180px"
+                  className={`w-[30%] max-w-[170px] ${index === 1 ? "" : "mt-10"}`}
+                />
+              ))}
+            </div>
+          </Section>
+        )}
 
         <Section label="Details">
           <dl className="flex flex-col">
