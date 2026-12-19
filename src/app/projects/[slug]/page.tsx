@@ -47,7 +47,7 @@ export async function generateMetadata({
 
   return {
     title: `${project.name} Case Study`,
-    description: `${project.description}. Built by David Baiye, a fullstack software engineer focused on AI, mobile, fintech, Solana, Web3, and scalable product systems.`,
+    description: `${project.description.replace(/\.+$/, "")}. Built by David Baiye, a fullstack software engineer focused on AI, mobile, fintech, Solana, Web3, and scalable product systems.`,
     keywords: getProjectKeywords(project),
     alternates: {
       canonical: getCanonicalPath(`/projects/${project.slug}`),

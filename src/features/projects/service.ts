@@ -108,7 +108,7 @@ export function createProjectsViewModel(): ProjectsViewModel {
       {
         slug: "oren",
         name: "Oren",
-        description: "An AI trading agent for tokenized stocks on Solana, on the web and Solana Seeker.",
+        description: "Oren is an AI terminal for tokenized stocks on Solana. Research stocks with AI, and connect an agent that trades inside limits you set.",
         shortDescription: "Research and trade tokenized stocks with an AI agent on Solana.",
         fullDescription: "Oren turns a trading idea into a playbook of rules. You review it, backtest it against real stock or token prices, then start an agent that watches daily closes and trades within the limits you set (on paper during early access). You can also research stocks, track a portfolio and buy or sell tokenized stocks from your own wallet through Jupiter, or plug Oren into other AI assistants over MCP. I co-founded Oren, lead engineering as CTO and wrote most of the codebase across web, API, mobile, CLI and the on-chain program.",
         year: "2026",

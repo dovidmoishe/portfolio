@@ -14,7 +14,7 @@ export default function Hero() {
         I build mobile apps, AI agents <span className="text-foreground/40">and products on Solana.</span>
       </h2>
       <p className="mt-4 max-w-[440px] text-[13px] leading-[1.75] text-foreground/60">
-        5+ years taking products from first commit to production. Co-founder & CTO at Oren.
+        5+ years taking products from first commit to production. Co-founder and CTO of Oren, an AI terminal for tokenized stocks on Solana.
       </p>
       <div className="mt-7 flex flex-wrap items-center gap-2.5">
         <a
