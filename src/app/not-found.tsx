@@ -1,12 +1,10 @@
 import Link from "next/link";
-import Header from "../../components/Compact/Header";
 import Footer from "../../components/Compact/Footer";
 import PageShell from "../../components/Compact/PageShell";
 
 export default function NotFound() {
   return (
     <PageShell>
-      <Header />
       <div className="mt-20 sm:mt-28">
         <p className="text-[11px] uppercase tracking-[0.14em] text-foreground/45">404</p>
         <h1 className="mt-4 font-serif text-[44px] leading-none text-foreground sm:text-[52px]">Nothing shipped here yet.</h1>

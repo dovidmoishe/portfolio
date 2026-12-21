@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Header from "../../../components/Compact/Header";
 import Footer from "../../../components/Compact/Footer";
 import PageShell from "../../../components/Compact/PageShell";
 import Reveal from "../../../components/Compact/Reveal";
@@ -56,9 +55,6 @@ function EntryList({ entries }: { entries: ResumeEntry[] }) {
 export default function ResumePage() {
   return (
     <PageShell>
-      <Reveal>
-        <Header />
-      </Reveal>
 
       <Reveal delay={0.04} className="mt-14 sm:mt-20">
         <Link href="/" className="text-[12px] text-foreground/45 transition-colors hover:text-foreground">

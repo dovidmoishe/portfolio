@@ -1,4 +1,3 @@
-import Header from "../../components/Compact/Header";
 import BuildingCards from "../../components/Compact/BuildingCards";
 import ProjectRows from "../../components/Compact/ProjectRows";
 import Footer from "../../components/Compact/Footer";
@@ -93,15 +92,8 @@ export default async function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <PageShell>
-        <Reveal>
-          <Header />
-        </Reveal>
         <Reveal delay={0.04}>
-          <Hero />
-        </Reveal>
-
-        <Reveal delay={0.08} className="mt-12">
-          <Stats contributions={calendar?.total ?? null} />
+          <Hero days={calendar?.weeks.flat().slice(-64) ?? []} />
         </Reveal>
 
         <Section id="building" label="Building now">
@@ -112,11 +104,15 @@ export default async function Home() {
           <ProjectRows projects={shipped} />
         </Section>
 
-        <Section label="Work" aside={<MonoAside href="/resume">Resume</MonoAside>}>
+        <Reveal delay={0.08} className="mt-12">
+          <Stats contributions={calendar?.total ?? null} />
+        </Reveal>
+
+        <Section id="experience" label="Experience" aside={<MonoAside href="/resume">Resume</MonoAside>}>
           <WorkRows works={works} />
         </Section>
 
-        <Section label="Open source" aside={<MonoAside href="https://github.com/dovidmoishe">GitHub</MonoAside>}>
+        <Section id="source" label="Open source" aside={<MonoAside href="https://github.com/dovidmoishe">GitHub</MonoAside>}>
           <div className="flex flex-col gap-5">
             {calendar && <ContributionGraph calendar={calendar} />}
             <OwnTools />
@@ -128,7 +124,7 @@ export default async function Home() {
           <Stack />
         </Section>
 
-        <Section label="Experiments" aside={<MonoAside href="https://github.com/dovidmoishe?tab=repositories">All repos</MonoAside>}>
+        <Section id="experiments" label="Experiments" aside={<MonoAside href="https://github.com/dovidmoishe?tab=repositories">All repos</MonoAside>}>
           <ExperimentGrid />
         </Section>
 

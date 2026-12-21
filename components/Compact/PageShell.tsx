@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
+import Header from "./Header";
 
 export default function PageShell({ children }: { children: ReactNode }) {
   return (
-    <main className="relative mx-auto min-h-screen w-full max-w-[640px] px-6 pt-10 font-mono sm:px-8 sm:pt-14">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 hidden border-l border-dashed border-border sm:block" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 hidden border-r border-dashed border-border sm:block" />
-      {children}
-    </main>
+    <div className="mx-auto min-h-screen max-w-[760px] lg:grid lg:max-w-[1140px] lg:grid-cols-[240px_minmax(0,700px)] lg:justify-between lg:px-12">
+      <Header />
+      <main id="main" className="min-w-0 px-6 font-mono sm:px-8 lg:px-0 lg:pt-16">
+        {children}
+      </main>
+    </div>
   );
 }
