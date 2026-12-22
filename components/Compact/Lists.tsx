@@ -1,3 +1,4 @@
+import { Language } from "./Badges";
 import type { WorkExperience } from "@/features/work/types";
 import { Logo } from "./primitives";
 import { languages, stack } from "@/features/stack/service";
@@ -27,13 +28,8 @@ export function Stack() {
     <dl className="flex flex-col">
       <div className="flex flex-col gap-2 border-b border-dashed border-border py-3 sm:flex-row sm:gap-6">
         <dt className="w-20 shrink-0 text-[11px] uppercase tracking-[0.1em] text-foreground/40 sm:pt-1">Languages</dt>
-        <dd className="flex flex-wrap gap-x-4 gap-y-1.5">
-          {languages.map((language) => (
-            <span key={language.name} className="flex items-center gap-1.5 text-[12px] text-foreground/80">
-              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: language.color }} aria-hidden="true" />
-              {language.name}
-            </span>
-          ))}
+        <dd className="flex flex-wrap gap-2 font-sans text-[15px]">
+          {languages.map(({ name }) => <Language key={name} name={name} />)}
         </dd>
       </div>
       {stack.map((group) => (
@@ -41,7 +37,7 @@ export function Stack() {
           <dt className="w-20 shrink-0 text-[11px] uppercase tracking-[0.1em] text-foreground/40 sm:pt-1">{group.area}</dt>
           <dd className="flex flex-wrap gap-1.5">
             {group.items.map((item) => (
-              <span key={item} className="rounded-full border border-dashed border-border px-2.5 py-0.5 text-[11px] text-foreground/70">
+              <span key={item} className="rounded-full bg-foreground/[.05] px-2.5 py-1 font-sans text-[13px] text-foreground/75">
                 {item}
               </span>
             ))}

@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { getProjectBySlug } from "@/features/projects/store";
 import Image from "next/image";
 import type { ContributionCalendar } from "@/features/opensource/contributions";
 import { experiments, languageColors, openSource } from "@/features/opensource/service";
@@ -125,6 +127,21 @@ export function OpenSourceRepos() {
 export function ExperimentGrid() {
   return (
     <ul className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-6">
+      {(["ravaging-legacy", "dapp-store-publish"] as const).map(slug => {
+        const project = getProjectBySlug(slug);
+        if (!project) return null;
+        return (
+          <li key={slug} className="border-b border-dashed border-border">
+            <Link href={`/projects/${slug}`} className="group flex flex-col py-3">
+              <span className="flex items-center gap-2 text-[13px] text-foreground">
+                <span className="size-2 shrink-0 rounded-full" style={{ backgroundColor: languageColors[slug === "ravaging-legacy" ? "Rust" : "TypeScript"] }} />
+                {project.name}
+              </span>
+              <span className="mt-0.5 pl-4 text-[12px] text-foreground/45 transition-colors group-hover:text-foreground/70">{project.shortDescription}</span>
+            </Link>
+          </li>
+        );
+      })}
       {experiments.map((experiment) => (
         <li key={experiment.name} className="border-b border-dashed border-border">
           <a

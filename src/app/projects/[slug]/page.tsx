@@ -46,7 +46,7 @@ export async function generateMetadata({
 
   return {
     title: `${project.name} Case Study`,
-    description: `${project.description}. Built by David Baiye, a fullstack software engineer focused on AI, mobile, fintech, Solana, Web3, and scalable product systems.`,
+    description: project.description,
     keywords: getProjectKeywords(project),
     alternates: {
       canonical: getCanonicalPath(`/projects/${project.slug}`),
@@ -118,7 +118,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </Link>
           <div className="mt-6 flex items-center gap-4">
             {project.logoSrc && <Logo src={project.logoSrc} size={44} scale={project.logoScale} className="rounded-[11px]" />}
-            <h1 className="font-serif text-[44px] leading-none tracking-[-0.01em] text-foreground sm:text-[52px]">{project.name}</h1>
+            <h1 className="font-sans font-semibold text-[44px] leading-none tracking-[-0.01em] text-foreground sm:text-[52px]">{project.name}</h1>
           </div>
           <p className="mt-5 max-w-[480px] text-[13px] leading-[1.75] text-foreground/60">{project.description}</p>
           <div className="mt-7 flex flex-wrap items-center gap-2.5">
@@ -126,11 +126,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-9 items-center gap-2 rounded-full bg-foreground px-4 text-[12px] text-background transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="portfolio-action bg-foreground text-background"
             >
-              Visit {project.link.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+              {project.linkLabel ?? `Visit ${project.link.replace(/^https?:\/\//, "").replace(/\/$/, "")}`}
               <span aria-hidden="true">↗</span>
             </a>
+            {project.sourceUrl && (
+              <a className="portfolio-action bg-surface-muted" href={project.sourceUrl} target="_blank" rel="noreferrer">
+                View on GitHub ↗
+              </a>
+            )}
           </div>
         </Reveal>
 
@@ -138,10 +143,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <div className="overflow-hidden rounded-[12px] border border-border bg-surface p-1.5">
             <Image
               src={project.previewImage}
-              alt={`${project.name} preview`}
+              alt={project.previewAlt ?? `${project.name} preview`}
               width={1920}
               height={1080}
-              sizes="(min-width: 640px) 580px, 92vw"
+              sizes="(min-width: 640px) 700px, 92vw"
               className={`aspect-[16/10] w-full rounded-[8px] ${
                 project.previewFit === "contain" ? "bg-surface-muted object-contain" : "object-cover object-top"
               }`}

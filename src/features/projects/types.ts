@@ -14,6 +14,9 @@ export interface Project {
   client: string;
   technologies: ProjectTechnology[];
   link: string;
+  linkLabel?: string;
+  sourceUrl?: string;
+  previewAlt?: string;
   previewImage: string;
   previewFit?: "cover" | "contain";
   logoSrc?: string;

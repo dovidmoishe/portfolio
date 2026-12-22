@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "Instrument Sans";
-  src: url("/fonts/instrument-sans.ttf") format("truetype");
+  font-family: "Onest";
+  src: url("/fonts/onest-latin.woff2") format("woff2");
   font-style: normal;
-  font-weight: 400;
+  font-weight: 100 900;
   font-display: swap;
 }
 
@@ -42,8 +42,8 @@
   --color-surface-muted: var(--surface-muted);
   --color-border: var(--border);
   --color-ring: var(--ring);
-  --font-sans: "Instrument Sans", Arial, sans-serif;
-  --font-ui: "Instrument Sans", Arial, sans-serif;
+  --font-sans: "Onest", Arial, sans-serif;
+  --font-ui: "Onest", Arial, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "Geist Mono", monospace;
 }
@@ -128,4 +128,30 @@ body {
 .skills-marquee-track {
   animation: skills-marquee var(--skills-marquee-duration, 85s)
     linear infinite;
+}
+
+.portfolio-action {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-full px-4 text-sm font-medium transition duration-200 hover:-translate-y-0.5 hover:shadow-sm active:translate-y-0 active:scale-95;
+}
+
+.portfolio-action svg {
+  @apply size-4 transition-transform;
+}
+
+.portfolio-action:hover svg {
+  transform: rotate(-8deg);
+}
+
+.detail-pill:has(+ :popover-open) {
+  background: color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .detail-panel:popover-open {
+    animation: show-detail 160ms ease-out;
+  }
+}
+
+@keyframes show-detail {
+  from { opacity: 0; transform: translateY(4px) scale(.98); }
 }

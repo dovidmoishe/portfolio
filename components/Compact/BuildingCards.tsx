@@ -1,3 +1,4 @@
+import { Product } from "./Badges";
 import Image from "next/image";
 import Link from "next/link";
 import PhoneFrame from "../Home/PhoneFrame";
@@ -66,7 +67,7 @@ function Caption({ card }: { card: Card }) {
   return (
     <div className="mt-3 flex items-baseline justify-between gap-3">
       <p className="min-w-0 font-sans text-[15px] leading-6">
-        <span className="text-foreground">{card.name}</span>
+        <Product slug={card.slug} />
         <span className="text-foreground/65"> — {card.line}</span>
       </p>
       <a
@@ -74,7 +75,7 @@ function Caption({ card }: { card: Card }) {
         target="_blank"
         rel="noreferrer"
         aria-label={`Visit ${card.name}`}
-        className="shrink-0 text-[13px] text-foreground/35 transition-colors hover:text-foreground"
+        className="grid size-9 shrink-0 place-items-center rounded-full bg-foreground/5 text-base transition hover:-translate-y-0.5 hover:bg-foreground/10 active:scale-95"
       >
         ↗
       </a>

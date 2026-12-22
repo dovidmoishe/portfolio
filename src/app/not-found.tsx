@@ -7,7 +7,7 @@ export default function NotFound() {
     <PageShell>
       <div className="mt-20 sm:mt-28">
         <p className="text-[11px] uppercase tracking-[0.14em] text-foreground/45">404</p>
-        <h1 className="mt-4 font-serif text-[44px] leading-none text-foreground sm:text-[52px]">Nothing shipped here yet.</h1>
+        <h1 className="mt-4 font-sans font-semibold text-[44px] leading-none text-foreground sm:text-[52px]">Nothing shipped here yet.</h1>
         <p className="mt-5 text-[13px] leading-[1.75] text-foreground/60">This page doesn&apos;t exist, but plenty of other things do.</p>
         <Link
           href="/"
