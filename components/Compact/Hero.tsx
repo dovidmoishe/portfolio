@@ -1,4 +1,5 @@
 import CodeMelody from "./CodeMelody";
+import Listening from "./Listening";
 import type { ContributionDay } from "@/features/opensource/contributions";
 import { Language, Product } from "./Badges";
 import { FiCalendar, FiDownload, FiMail } from "react-icons/fi";
@@ -31,6 +32,7 @@ export default function Hero({ days }: { days: ContributionDay[] }) {
         </a>
       </div>
       {days.length >= 16 && <CodeMelody days={days} />}
+      <Listening />
     </div>
   );
 }
