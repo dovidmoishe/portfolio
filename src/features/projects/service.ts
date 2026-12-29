@@ -81,6 +81,24 @@ export function createProjectsViewModel(): ProjectsViewModel {
         collection: "selected",
       },
       {
+        slug: "senviok",
+        name: "Senviok",
+        description: "A messaging API and dashboard for email, SMS, and WhatsApp.",
+        shortDescription: "One API for email, SMS, and WhatsApp.",
+        fullDescription:
+          "I work on Senviok’s frontend. Developers use one API to send email, SMS, and WhatsApp messages, then track deliveries and reply to emails from the dashboard.",
+        year: "2026",
+        type: "Developer Tools",
+        client: "Product",
+        role: "Frontend Engineer",
+        technologies: [{ name: "REST API", icon: "api" }],
+        link: "https://senviok.live",
+        previewImage: "/projects/senviok-hero.webp",
+        previewAlt: "Senviok homepage with the Messaging for developers headline above a green valley",
+        logoSrc: "/projects/senviok.png",
+        collection: "selected",
+      },
+      {
         slug: "nectarfi",
         name: "NectarFi",
         description:

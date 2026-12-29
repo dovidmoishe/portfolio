@@ -33,6 +33,13 @@ export const resume = {
       body: "Built an AI WhatsApp crypto assistant with NestJS and tool-driven transaction flows. Integrated multi-chain wallets, payment webhooks, deposits and withdrawals, admin tools and VPS deployments.",
     },
     {
+      title: "Frontend Engineer",
+      org: "Senviok",
+      href: "https://senviok.live",
+      period: "Present",
+      body: "Build the web interface for Senviok’s email, SMS, and WhatsApp platform.",
+    },
+    {
       title: "Founder / Full-Stack Engineer",
       org: "EduLearn.fun",
       href: "/projects/edulearn",

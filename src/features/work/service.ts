@@ -34,6 +34,15 @@ export function createWorkViewModel(): WorkViewModel {
           "Built the NestJS services behind a WhatsApp crypto assistant, including multichain wallets, payment webhooks, and internal admin tools.",
       },
       {
+        id: "senviok",
+        role: "Frontend Engineer",
+        company: "Senviok",
+        link: "https://senviok.live",
+        logoSrc: "/projects/senviok.png",
+        duration: "Present",
+        summary: "Build the web interface for Senviok’s email, SMS, and WhatsApp platform.",
+      },
+      {
         id: "steadyxchange",
         role: "Contract Backend Engineer",
         company: "SteadyXchange",

@@ -15,7 +15,7 @@ import { getProjectsViewModel } from "@/features/projects/store";
 export default async function Home() {
   const { projects } = getProjectsViewModel();
   const { works } = getWorkViewModel();
-  const shipped = ["nectarfi", "jurix", "edulearn", "steadyxchange", "isitsafe"]
+  const shipped = ["nectarfi", "jurix", "senviok", "edulearn", "steadyxchange", "isitsafe"]
     .map((slug) => projects.find((project) => project.slug === slug))
     .filter((project) => project !== undefined);
   const calendar = await getContributionCalendar();
