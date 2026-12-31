@@ -1,11 +1,9 @@
-import CodeMelody from "./CodeMelody";
 import Listening from "./Listening";
-import type { ContributionDay } from "@/features/opensource/contributions";
 import { Language, Product } from "./Badges";
 import { FiCalendar, FiDownload, FiMail } from "react-icons/fi";
 import { profile } from "@/lib/seo";
 
-export default function Hero({ days }: { days: ContributionDay[] }) {
+export default function Hero() {
   return (
     <div className="pt-12 font-sans sm:pt-20">
       <p className="flex items-center gap-2 text-sm text-foreground/65">
@@ -31,7 +29,6 @@ export default function Hero({ days }: { days: ContributionDay[] }) {
           <FiMail /><span>Email<span className="max-[480px]:hidden"> me</span></span>
         </a>
       </div>
-      {days.length >= 16 && <CodeMelody days={days} />}
       <Listening />
     </div>
   );

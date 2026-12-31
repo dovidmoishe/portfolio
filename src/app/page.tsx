@@ -93,7 +93,7 @@ export default async function Home() {
       />
       <PageShell>
         <Reveal delay={0.04}>
-          <Hero days={calendar?.weeks.flat().slice(-64) ?? []} />
+          <Hero />
         </Reveal>
 
         <Section id="building" label="Building now">
