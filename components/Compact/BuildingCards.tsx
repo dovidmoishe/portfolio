@@ -29,9 +29,9 @@ const sideProjects: (Card & { screen: string })[] = [
     name: "raz",
     logo: "/projects/raz-logo.svg",
     href: "https://tryraz.dev",
-    line: "Run Claude and Codex remotely, review from your phone.",
+    line: "A team of Claude and Codex coding bots on your phone.",
     tint: "[--tint:#2057ef]",
-    screen: "/projects/raz-tour/claude.webp",
+    screen: "/projects/raz-tour/chat.webp",
   },
   {
     slug: "logos",

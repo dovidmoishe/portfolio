@@ -154,7 +154,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             />
           </div>
           {project.numbers && (
-            <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
+            <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 sm:auto-cols-fr sm:grid-flow-col sm:grid-cols-none">
               {project.numbers.map((item) => (
                 <div key={item.label}>
                   <dt className="sr-only">{item.label}</dt>
@@ -188,14 +188,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
         {project.screens && (
           <Section label="Screens">
-            <div className="flex h-[300px] items-start justify-center gap-3 overflow-hidden rounded-[12px] border border-border bg-surface px-4 pt-8 sm:h-[380px] sm:gap-5 sm:px-8">
+            <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-6 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:rounded-[12px] sm:border sm:border-border sm:bg-surface sm:p-8 [&::-webkit-scrollbar]:hidden">
               {project.screens.map((src, index) => (
                 <PhoneFrame
                   key={src}
                   src={src}
                   alt={`${project.name} screen ${index + 1}`}
-                  sizes="180px"
-                  className={`w-[30%] max-w-[170px] ${index === 1 ? "" : "mt-10"}`}
+                  sizes="(min-width: 640px) 200px, 62vw"
+                  className="w-[62%] max-w-[240px] shrink-0 snap-center sm:w-auto sm:max-w-none"
                 />
               ))}
             </div>
