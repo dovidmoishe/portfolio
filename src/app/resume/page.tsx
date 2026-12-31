@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Header from "../../../components/Compact/Header";
 import Footer from "../../../components/Compact/Footer";
 import PageShell from "../../../components/Compact/PageShell";
 import Reveal from "../../../components/Compact/Reveal";
@@ -56,15 +55,12 @@ function EntryList({ entries }: { entries: ResumeEntry[] }) {
 export default function ResumePage() {
   return (
     <PageShell>
-      <Reveal>
-        <Header />
-      </Reveal>
 
       <Reveal delay={0.04} className="mt-14 sm:mt-20">
         <Link href="/" className="text-[12px] text-foreground/45 transition-colors hover:text-foreground">
           ← Home
         </Link>
-        <h1 className="mt-6 font-serif text-[44px] leading-none tracking-[-0.01em] text-foreground sm:text-[52px]">David Baiye</h1>
+        <h1 className="mt-6 font-sans font-semibold text-[44px] leading-none tracking-[-0.01em] text-foreground sm:text-[52px]">David Baiye</h1>
         <p className="mt-3 text-[12px] uppercase tracking-[0.12em] text-foreground/45">{resume.headline}</p>
         <p className="mt-5 max-w-[500px] text-[13px] leading-[1.75] text-foreground/60">{resume.profile}</p>
         <div className="mt-7 flex flex-wrap items-center gap-2.5">

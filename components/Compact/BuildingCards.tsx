@@ -1,3 +1,4 @@
+import { Product } from "./Badges";
 import Image from "next/image";
 import Link from "next/link";
 import PhoneFrame from "../Home/PhoneFrame";
@@ -65,16 +66,16 @@ function AppIcon({ src, size }: { src: string; size: string }) {
 function Caption({ card }: { card: Card }) {
   return (
     <div className="mt-3 flex items-baseline justify-between gap-3">
-      <p className="min-w-0 text-[12px] leading-5">
-        <span className="text-foreground">{card.name}</span>
-        <span className="text-foreground/50"> — {card.line}</span>
+      <p className="min-w-0 font-sans text-[15px] leading-6">
+        <Product slug={card.slug} />
+        <span className="text-foreground/65"> — {card.line}</span>
       </p>
       <a
         href={card.href}
         target="_blank"
         rel="noreferrer"
         aria-label={`Visit ${card.name}`}
-        className="shrink-0 text-[13px] text-foreground/35 transition-colors hover:text-foreground"
+        className="grid size-9 shrink-0 place-items-center rounded-full bg-foreground/5 text-base transition hover:-translate-y-0.5 hover:bg-foreground/10 active:scale-95"
       >
         ↗
       </a>
@@ -93,7 +94,7 @@ export default function BuildingCards() {
           <Glow />
           <AppIcon src={oren.logo} size="h-14 w-14 sm:h-16 sm:w-16" />
           <div className={`absolute inset-x-[8%] bottom-0 translate-y-[46%] overflow-hidden rounded-t-[10px] border border-border shadow-[0_20px_50px_-20px_rgba(0,0,0,0.4)] transition-transform duration-[450ms] ${ease} group-hover:translate-y-[32%]`}>
-            <Image src="/projects/oren-interface.webp" alt="" width={1440} height={850} sizes="(min-width: 640px) 560px, 90vw" className="h-auto w-full" priority />
+            <Image src="/projects/oren-interface.webp" alt="" width={1440} height={850} sizes="(min-width: 768px) 600px, 90vw" className="h-auto w-full" priority />
           </div>
         </Link>
         <Caption card={oren} />

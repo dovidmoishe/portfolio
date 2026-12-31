@@ -16,7 +16,7 @@ export const resume = {
       org: "Oren",
       href: "/projects/oren",
       period: "2026 – Present",
-      body: "Co-founder and CTO of Oren, an AI terminal for tokenized stocks on Solana; I lead engineering. Built the Next.js web app, NestJS API, Expo app for Solana Seeker, CLI and MCP server, with server-enforced trading limits, a restricted signer and sandboxed strategies.",
+      body: "Lead engineering for Oren, an AI trading agent for tokenized stocks on Solana, with research and trading inside limits the user sets. Built the Next.js web app, NestJS API, Expo app for Solana Seeker, CLI and MCP server, with server-enforced trading limits, a restricted signer and sandboxed strategies.",
     },
     {
       title: "Lead Mobile / Frontend Engineer",
@@ -31,6 +31,13 @@ export const resume = {
       href: "/projects/jurix",
       period: "2026 – Present",
       body: "Built an AI WhatsApp crypto assistant with NestJS and tool-driven transaction flows. Integrated multi-chain wallets, payment webhooks, deposits and withdrawals, admin tools and VPS deployments.",
+    },
+    {
+      title: "Frontend Engineer",
+      org: "Senviok",
+      href: "https://senviok.live",
+      period: "Present",
+      body: "Build the web interface for Senviok’s email, SMS, and WhatsApp platform.",
     },
     {
       title: "Founder / Full-Stack Engineer",

@@ -3,7 +3,7 @@ export interface StackGroup {
   items: string[];
 }
 
-export const languages: { name: string; color: string }[] = [
+export const languages = [
   { name: "TypeScript", color: "#3178c6" },
   { name: "JavaScript", color: "#f1e05a" },
   { name: "Rust", color: "#dea584" },
@@ -13,7 +13,7 @@ export const languages: { name: string; color: string }[] = [
   { name: "Python", color: "#3572a5" },
   { name: "SQL", color: "#e38c00" },
   { name: "Solidity", color: "#aa6746" },
-];
+] as const;
 
 export const stack: StackGroup[] = [
   { area: "Mobile", items: ["React Native", "Expo", "Expo Router", "Reanimated", "SwiftUI", "EAS Build", "EAS Update"] },
