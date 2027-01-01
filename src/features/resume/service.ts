@@ -16,7 +16,7 @@ export const resume = {
       org: "Oren",
       href: "/projects/oren",
       period: "2026 – Present",
-      body: "Lead engineering for an AI trading agent for tokenized stocks on Solana. Built the Next.js web app, NestJS API, Expo app for Solana Seeker, CLI and MCP server, with server-enforced trading limits, a restricted signer and sandboxed strategies.",
+      body: "Lead engineering for Oren, an AI trading agent for tokenized stocks on Solana, with research and trading inside limits the user sets. Built the Next.js web app, NestJS API, Expo app for Solana Seeker, CLI and MCP server, with server-enforced trading limits, a restricted signer and sandboxed strategies.",
     },
     {
       title: "Lead Mobile / Frontend Engineer",
